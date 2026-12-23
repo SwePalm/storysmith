@@ -1,0 +1,49 @@
+<style>
+body.introMode> :not(#welcome){display:none!important}
+#welcome{width:min(100%,1020px);margin:3vh auto}
+#welcome .top,#welcome .after{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#welcome .top{margin-bottom:16px}
+#welcome strong{font:26px Georgia}#welcome strong span{color:#ff935a}
+#welcome video{max-height:70vh;object-fit:contain}
+#welcome .after{margin:18px 0}
+#welcome h2{margin:0 0 6px;font-size:clamp(23px,3vw,34px)}
+#welcome p{margin:0;max-width:640px;color:#c6d3db}
+#welcome button{font-size:16px}
+</style>
+<section id="welcome">
+<div class="top"><strong><span>✳</span> StorySmith</strong><small>Three calls · A fictional story · Synthetic narration</small></div>
+<video id="introMovie" playsinline controls src="data:video/mp4;base64,INTRO_DATA"></video>
+<div class="after"><div><h2 id="line">The slide I’m glad I never showed my team.</h2><p id="help">Watch the short film, then try the speaker’s version yourself.</p></div>
+<button class="go" id="takeOver">Try the story →</button></div>
+<details><summary>Read the film transcript</summary><div id="copy"></div></details>
+</section>
+<script>
+document.body.classList.add('introMode')
+document.title='StorySmith · Three calls'
+const introMovie=document.getElementById('introMovie')
+document.getElementById('copy').innerText=SCRIPT_TEXT
+introMovie.onended=()=>{
+ document.getElementById('line').textContent='Now it’s your turn.'
+ document.getElementById('help').textContent='Try a different line for Nora. Say it out loud, then choose Deliver to see it in your PowerPoint notes.'
+ document.getElementById('takeOver').textContent='Rehearse the story →'
+}
+const back=document.createElement('button')
+back.textContent='Introduction'
+document.querySelector('header').insertBefore(back,document.getElementById('watch'))
+back.onclick=()=>{
+ if(active)return
+ v.pause();shot.pause()
+ document.body.classList.add('introMode')
+ document.getElementById('welcome').hidden=false
+ introMovie.currentTime=0
+ window.scrollTo(0,0)
+}
+document.getElementById('takeOver').onclick=()=>{
+ introMovie.pause()
+ document.getElementById('welcome').hidden=true
+ document.body.classList.remove('introMode')
+ change(true,2)
+ document.getElementById('words').focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+</script>

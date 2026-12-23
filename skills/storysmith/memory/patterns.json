@@ -1,0 +1,50 @@
+[
+  {
+    "id": "orientation",
+    "kind": "pattern",
+    "origin": "Visual continuity review",
+    "use": "A listener needs to recognize something later.",
+    "principle": "Give the listener a chance to notice it while its meaning is still open.",
+    "avoid": "Recognition is irrelevant or the first glimpse would answer the question."
+  },
+  {
+    "id": "prediction",
+    "kind": "pattern",
+    "origin": "Audience choice review in story architecture",
+    "use": "Listeners can make a prediction and inspect the consequence.",
+    "principle": "Give them time to commit before showing the outcome.",
+    "avoid": "They are waiting for information they need to act, or neither choice has a consequence."
+  },
+  {
+    "id": "evidence",
+    "kind": "pattern",
+    "origin": "StorySmith evidence review practice",
+    "use": "A striking observation appears to explain an outcome.",
+    "principle": "Find an alternative explanation and the evidence that would distinguish it before building the story around it.",
+    "avoid": "Do not create artificial doubt about a settled observation. Test the inference."
+  },
+  {
+    "id": "obligation",
+    "kind": "experiment",
+    "origin": "Leadership exercise",
+    "use": "People need to change what they will do today.",
+    "principle": "Tell them what changes before asking them to follow your reasoning.",
+    "avoid": "There is no decision yet or people are genuinely being invited to make it."
+  },
+  {
+    "id": "voice",
+    "kind": "pattern",
+    "origin": "Narration review",
+    "use": "A reader can recognize a term that a listener might mishear.",
+    "principle": "Write the pronunciation into the spoken line and keep the compact form on screen when useful.",
+    "avoid": "Expanding a familiar name would obscure the intended meaning."
+  },
+  {
+    "id": "expectation",
+    "kind": "experiment",
+    "origin": "Two visual continuity exercises",
+    "use": "A single detail receives disproportionate attention in speech or on screen.",
+    "principle": "Anticipate the question this raises. Give it a meaningful return later or reduce the emphasis.",
+    "avoid": "Do not tie up every incidental detail or remove deliberate ambiguity."
+  }
+]

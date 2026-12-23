@@ -1,0 +1,42 @@
+{
+  "name": "storysmith",
+  "version": "0.1.0",
+  "description": "A storytelling coach that helps you find the argument in your material, see how it could land, and leave with something you can use again.",
+  "scripts": {
+    "test": "npm run test:stories && npm run test:demo",
+    "test:stories": "node --test story.test.mjs",
+    "preview": "node preview/build.mjs",
+    "test:preview": "node preview/test.mjs",
+    "test:rehearsal": "node rehearsal/test.mjs",
+    "delivery": "node launch/studio.mjs",
+    "memory": "node skills/storysmith/memory/recall.mjs",
+    "listen": "node field/build.mjs",
+    "test:listen": "node field/test.mjs",
+    "evaluate": "node field/evaluate.mjs",
+    "guided": "node field/guided.mjs",
+    "test:demo": "node launch/test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SwePalm/storysmith.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SwePalm/storysmith/issues"
+  },
+  "homepage": "https://github.com/SwePalm/storysmith#readme",
+  "private": true,
+  "dependencies": {
+    "pptxgenjs": "4.0.0"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "image-size": "2.4.0"
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StorySmith · Listening room</title>
+<style>
+*{box-sizing:border-box}body{background:#102332;color:#fff4db;font:16px/1.5 system-ui;margin:3vw auto;width:min(94%,1140px)}
+header,nav,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #45606b;padding-bottom:18px}h1,h2{font:normal clamp(27px,4vw,48px) Georgia;margin:0}h2{font-size:26px;margin:12px 0}
+main{display:grid;grid-template-columns:2fr 1fr;gap:26px;margin-top:24px}video{width:100%;aspect-ratio:16/9;background:#071621;border-radius:10px}
+button,textarea{font:inherit;background:#18384a;color:inherit;border:1px solid #496571;padding:9px 14px;border-radius:8px}button{cursor:pointer}button:hover,button[aria-pressed=true],#save{background:#f6bf70;color:#122330}nav{justify-content:start;padding-top:20px;gap:7px}nav button{font-size:14px}
+textarea{width:100%;resize:vertical;display:block;margin:12px 0}small,footer,aside p{color:#bbd1d6}footer{margin-top:20px;font-size:14px}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:8px}}
+button:disabled{opacity:.55;cursor:default}#goal{color:#ffcf80}
+</style>
+<header><h1>Listening room</h1><small>StorySmith &nbsp; / &nbsp; Narrated drafts · Private</small></header>
+<nav aria-label="Choose a story"></nav>
+<main><section><video controls playsinline></video><footer><span id="time"></span><button id="mark">Note this moment</button></footer></section>
+<aside><small id="count"></small><small id="hint" style="display:block"></small><h2><label id="question" for="notes">What stayed with you?</label></h2>
+<textarea id="notes" rows="5" placeholder="A line, a doubt, a feeling, or something you’d do next…"></textarea>
+<button id="show">See the intention</button><p id="goal" hidden></p>
+<small id="status" role="status"></small></aside></main>
+<footer><span>Notes stay in this browser when storage is available. Export to keep a copy.</span><!--RESET--><button id="save">Save listening notes</button></footer>
+<script>
+const films=/*FILMS*/, $=s=>document.querySelector(s),v=$('video'),notes=$('#notes')
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+let current
+films.forEach((f,i)=>{
+ f.note=''
+ try{f.note=localStorage.getItem('listen-'+f.key)||''}catch{}
+ f.btn=document.createElement('button');f.btn.textContent=f.title
+ f.btn.onclick=()=>select(i);$('nav').append(f.btn)
+})
+function select(i){
+ current=films[i];v.src='data:video/mp4;base64,'+current.film
+ films.forEach(f=>f.btn.setAttribute('aria-pressed',String(f===current)))
+ $('#time').textContent=current.title+' · '+clock(current.seconds)
+ $('#count').textContent='Story '+(i+1)+' of '+films.length
+ notes.value=current.note;$('#goal').hidden=true;$('#goal').textContent=current.goal
+ $('#show').textContent='See the intention';$('#status').textContent=''
+}
+notes.oninput=()=>{
+ current.note=notes.value
+ try{localStorage.setItem('listen-'+current.key,current.note);$('#status').textContent='Saved locally'}catch{$('#status').textContent='Session only. Save a copy before closing.'}
+}
+$('#mark').onclick=()=>{v.pause();notes.value+=(notes.value?'\n':'')+'['+clock(v.currentTime)+'] ';notes.oninput();notes.focus()}
+$('#show').onclick=()=>{const p=$('#goal');p.hidden=!p.hidden;$('#show').textContent=p.hidden?'See the intention':'Hide the intention'}
+$('#save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([films.filter(f=>f.note.trim()).map(f=>'## '+f.title+' · '+f.key.slice(0,10)+'\n\n'+f.note).join('\n\n')],{type:'text/markdown'}))
+ link.download='listening-notes.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+select(0)
+</script></html>

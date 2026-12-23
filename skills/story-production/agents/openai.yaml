@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Production"
+  short_description: "Produce a finished film from a chosen story"
+  default_prompt: "Use $story-production to turn my selected story into a finished film and reusable visual set."

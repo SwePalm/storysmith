@@ -1,0 +1,12 @@
+{
+  "film": "preview.mp4",
+  "name": "Three calls",
+  "label": "Fictional example · Synthetic voice",
+  "cover": "phone",
+  "slides": {
+    "call0": [["checks"]],
+    "call1": [["phone"]],
+    "call2": [["sun"]],
+    "call3": [["still"]]
+  }
+}

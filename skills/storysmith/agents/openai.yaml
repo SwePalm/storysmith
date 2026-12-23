@@ -1,0 +1,4 @@
+interface:
+  display_name: "StorySmith"
+  short_description: "Turn rough notes into a talk you can own"
+  default_prompt: "Use $storysmith to find the strongest story in my notes and coach me through it."

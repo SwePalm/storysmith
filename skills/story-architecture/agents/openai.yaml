@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Architecture"
+  short_description: "Test a story’s argument, evidence and sequence"
+  default_prompt: "Use $story-architecture to test which parts of my story depend on each other."

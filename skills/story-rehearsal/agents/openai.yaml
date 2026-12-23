@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Rehearsal"
+  short_description: "Review a take and practice one moment at a time"
+  default_prompt: "Use $story-rehearsal to review this take and suggest one moment to try again."

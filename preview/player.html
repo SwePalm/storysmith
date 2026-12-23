@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>StorySmith · Story preview</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#0c141e;color:#ffe9ce;width:92%;max-width:1220px;font:16px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:18px 0 24px;padding-bottom:16px;border-bottom:1px solid #ffffff27}header b{font:bold 23px Georgia;margin-right:auto}b span{color:#ff935a}
+button,a{font:500 14px system-ui;cursor:pointer;background:transparent;color:inherit;border:1px solid #ffffff40;border-radius:22px;padding:10px 15px;text-decoration:none}
+button:hover,a:hover{border-color:#ffb365}button:disabled{opacity:.45}button.on,.go{color:#111922;background:#ffd297}
+main{max-width:990px;margin:auto}h1,h2{font:normal clamp(30px,4vw,55px)/1.12 Georgia;letter-spacing:-.03em;margin:8px 0 20px}h2{font-size:33px}video{display:block;width:100%;aspect-ratio:16/9;border-radius:7px;background:#050d16}
+small,summary,label{font-size:14px;color:#b1bfcb}summary{cursor:pointer}footer,nav{margin:16px 0}.end{margin-left:auto}
+[hidden]{display:none!important}.live{max-width:none;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);gap:30px}
+textarea{width:100%;padding:12px;background:#172536;border:1px solid #48627e;color:inherit;border-radius:8px;resize:vertical;font:19px/1.42 Georgia}p{margin:12px 0 18px}#cue{font:29px Georgia}
+@media(max-width:850px){.live{display:block}button,a{padding:9px 11px}body{padding-bottom:28px}}
+
+#strip{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 6px;margin:12px 0}
+#strip button{flex:1 0 94px;min-width:0;max-width:180px;padding:3px;border:2px solid transparent;border-radius:6px;color:#b1bfcb;text-align:left;font-size:12px}
+#strip button:hover{background:#263545}
+#strip button[aria-current=true]{border-color:#ffbd73;color:#ffe9ce}
+#strip img{display:block;width:100%;aspect-ratio:16/9;border-radius:3px}
+#strip span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 2px}
+#strip i{height:4px;display:block;background:linear-gradient(to right,#ffbd73 var(--filled),#334259 var(--filled))}
+#elapsed{font-variant-numeric:tabular-nums}
+
+.hot{background:#ff8a75;color:#241008;font-variant-numeric:tabular-nums}
+#record{min-width:145px}meter{width:80px}#privacy{flex:1;min-width:200px}
+#review h3{color:#ffcb90;font-size:13px;font-weight:600;letter-spacing:.04em}
+#review aside{padding:10px 0}
+#feedback{font:23px/1.35 Georgia}
+#discard{color:#efad9a}#parts button{font-size:13px;padding:8px 11px}
+#display {
+  position: relative;
+}
+#face {
+  position: absolute;
+  width: 18%;
+  right: 2%;
+  bottom: 3.55%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ffe7c0;
+}
+#camera {
+  accent-color: #ffcd94;
+}
+#controls nav label {
+  cursor: pointer;
+}
+</style>
+<header><b><span>✳</span> StorySmith</b><button id="watch" class="on">Story preview</button><button id="try">Rehearse</button><button id="reviews" hidden>My takes</button><!--DELIVER--></header>
+<main id="stage"><section><div id="intro"><small id="meta"></small><h1 id="title"></h1></div>
+<div id="display"><video id="film" controls playsinline preload="auto" src="data:video/mp4;base64,FILM_DATA"></video><video hidden id="face" muted playsinline></video></div>
+<div id="view"><footer><small id="scene"></small><a class="end" id="download" download="Story-preview.mp4">Save preview</a><button class="go" id="here">Practice this moment</button></footer>
+<details><summary>Read the original narration</summary><div id="transcript"></div></details></div>
+<div hidden id="controls"><nav><button id="record" class="go">● Record from here</button><label><input id="camera" type="checkbox"> Include camera</label><meter id="meter" min="0" max="1" hidden aria-label="Microphone level"></meter><small id="privacy" role="status">Record your voice with the illustrations. Save takes before closing this tab.</small></nav><div id="strip" role="group" aria-label="Practice a scene"></div><small id="elapsed"></small><nav><button id="prev">← Back</button><button id="repeat">Replay</button><button id="hold">Hold</button><button id="next" class="end go">Next →</button></nav>
+<small>The preview is muted. Speak at your pace. Use the arrow keys to advance. Each moment holds at its end.</small>
+<footer><button id="export">Save revised story</button><!--IMPORT--><small id="status" role="status"></small></footer>
+<small>Edits stay in your rehearsal draft. Save the story to regenerate its narration later.</small></div></section>
+<aside id="coach" hidden><small id="position"></small><h2 id="chapter"></h2>
+<nav><button class="on" id="full">My words</button><button id="short">Cue only</button><button id="none">No prompts</button></nav>
+<textarea rows="9" aria-label="My words" id="words"></textarea><p id="cue" hidden></p><p id="tip"></p><details id="reason"><summary>What to listen for</summary><p id="effect"></p></details></aside></main>
+<main hidden id="review" class="live"><section>
+<nav id="choices" aria-label="Compare takes"></nav>
+<video id="playback" controls playsinline></video>
+<nav id="parts" aria-label="Listen by scene"></nav>
+<footer><a id="saveTake" download>Save take</a><button id="discard">Delete this take</button></footer>
+<small>Unsaved recordings disappear when this page closes. Timing feedback uses microphone levels only. Room noise can mask pauses.</small></section>
+<aside><small>LISTEN BACK</small><h2 id="moment"></h2>
+<button id="listen">Listen to this moment</button><p id="feedback"></p><small id="comparison"></small>
+<h3>Try this next</h3><p id="experiment"></p>
+<button class="go" id="retry">Practice this moment again →</button>
+<details style="margin-top:18px"><summary>What to listen for</summary><p id="focus"></p></details>
+</aside></main>
+<script>
+const {project,timing,key,thumbs,deliveryInfo}=/*DATA*/, $=id=>document.getElementById(id), v=$('film'), beats=project.beats
+let edits=beats.map(b=>b.spoken),live=false,i=0,mode='full'
+try{const old=JSON.parse(localStorage.getItem(key));if(old?.length===beats.length)edits=old}catch{}
+$('title').textContent=deliveryInfo||project.title
+$('download').href=v.src
+$('meta').textContent='Draft · Local synthetic voice · '+Math.round(timing.reduce((a,x)=>a+x.seconds,0))+' seconds'
+for(const b of beats){let p=document.createElement('p');p.textContent=b.spoken;$('transcript').append(p)}
+function at(){return Math.max(0,timing.findLastIndex(t=>t.start<=v.currentTime))}
+const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const length=timing.at(-1).start+timing.at(-1).seconds
+const strip=$('strip')
+const tiles=beats.map((b,j)=>{
+ const button=document.createElement('button'),img=new Image(),label=document.createElement('span'),bar=document.createElement('i')
+ img.src='data:image/jpeg;base64,'+thumbs[j];img.alt=''
+ label.textContent=(j+1)+' · '+b.chapter
+ button.title=b.chapter+' · '+stamp(timing[j].start)
+ button.append(img,bar,label)
+ button.onclick=()=>jump(j)
+ strip.append(button)
+ return {button,bar}
+})
+function mark(){
+ tiles.forEach(({button,bar},j)=>{
+ button.setAttribute('aria-current',String(i===j))
+ bar.style.setProperty('--filled',j<i?'100%':'0%')
+ })
+ const btn=tiles[i].button
+ strip.scrollLeft+=btn.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-btn.offsetWidth)/2
+}
+function monitor(){
+if(live){
+const passed=Math.min(timing[i].seconds,Math.max(0,v.currentTime-timing[i].start))
+const ended=passed>=timing[i].seconds-.08
+tiles[i].bar.style.setProperty('--filled',(ended?100:100*passed/timing[i].seconds)+'%')
+$('elapsed').textContent=stamp(v.currentTime)+' / '+stamp(length)+'  ·  '+beats[i].chapter
+if(!v.seeking&&v.currentTime>=timing[i].start+timing[i].seconds-.08&&!v.paused)v.pause()
+$('hold').textContent=ended?'Replay scene':v.paused?'Continue':'Hold'
+}else $('scene').textContent=beats[at()].chapter
+requestAnimationFrame(monitor)}
+monitor()
+function promptMode(m){
+mode=m;for(const id of ['full','short','none'])$(id).classList.toggle('on',id===m)
+$('words').hidden=m!=='full';$('cue').hidden=m!=='short';$('tip').hidden=$('reason').hidden=m==='none'}
+for(const m of ['full','short','none'])$(m).onclick=()=>promptMode(m)
+function jump(j){
+if(!advanceTake(j))return
+i=Math.min(Math.max(0,j),beats.length-1)
+mark();const b=beats[i]
+$('chapter').textContent=b.chapter;$('position').textContent=(i+1)+' / '+beats.length
+$('words').value=edits[i];$('cue').textContent=b.cue;$('tip').textContent=b.delivery;$('effect').textContent=b.effect
+$('prev').disabled=!!active||i===0;$('next').textContent=i===beats.length-1?(active?'Last scene':'Start over'):'Next →'
+v.currentTime=timing[i].start;v.play().catch(()=>{})}
+function change(on,j){
+if(active)return;leaveReview()
+v.pause();live=on;v.muted=on;v.controls=!on
+$('stage').classList.toggle('live',on)
+$('coach').hidden=$('controls').hidden=!on
+$('view').hidden=$('intro').hidden=on
+$('watch').classList.toggle('on',!on);$('try').classList.toggle('on',on)
+if(on)jump(j);else v.currentTime=0}
+$('try').onclick=()=>change(true,0);$('here').onclick=()=>change(true,at());$('watch').onclick=()=>change(false)
+$('prev').onclick=()=>jump(i-1);$('repeat').onclick=()=>jump(i);$('next').onclick=()=>jump((i+1)%beats.length)
+$('hold').onclick=()=>{if(!v.paused)v.pause();else if(v.currentTime>=timing[i].start+timing[i].seconds-.09)jump(i);else v.play()}
+document.onkeydown=e=>{if(!live||e.target===$('words')||$('deliver')?.open)return
+if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()}
+$('words').oninput=e=>{edits[i]=e.target.value
+try{localStorage.setItem(key,JSON.stringify(edits));$('status').textContent='Saved locally'}catch{$('status').textContent='Session only'}}
+$('export').onclick=()=>{
+if(edits.some(s=>!s.trim())){$('status').textContent='Add words to each moment first.';return}
+const draft=structuredClone(project);draft.approved=false
+draft.beats.forEach((b,j)=>{if(b.spoken!==edits[j]){b.spoken=edits[j];draft.open.push('Review sources, cue and visual timing for revised beat '+b.id)}})
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));a.download='revised-story.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+/*REHEARSAL*/
+/*DELIVERY*/
+</script></html>

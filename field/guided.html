@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StorySmith · Listen with the coach</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d28;color:#fff4df;font:17px/1.48 system-ui}
+main{width:min(1150px,92%);margin:4vh auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #46515a;padding-bottom:19px;margin-bottom:32px}
+small,.eyebrow,footer{font:14px/1.5 system-ui;color:#b9c9cc}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ffc581}
+h1,h2,.brand{font:normal clamp(27px,3vw,39px)/1.16 Georgia;margin:8px 0 16px}.brand{font-size:27px;margin:0}h2{font-size:25px}p{margin:8px 0 20px}
+article{display:grid;grid-template-columns:1.55fr 1fr;gap:4vw}video{width:100%;aspect-ratio:16/9;display:block;background:#281a23;border-radius:12px;margin:22px 0 14px}
+aside{padding:24px;background:#1a303e;border-radius:14px;align-self:start}
+button,textarea{font:inherit;color:inherit;background:#102532;border:1px solid #63808a;border-radius:9px;padding:10px 14px}
+button{cursor:pointer;font-size:15px}button:hover,button[aria-pressed=true],.action{background:#ffcb8d;color:#172734;border-color:transparent}
+#choices{display:flex;flex-wrap:wrap;gap:7px}textarea{width:100%;margin:12px 0;resize:vertical;font-size:16px}
+footer{margin-top:30px;border-top:1px solid #46515a;padding-top:16px}button:disabled{opacity:.5;cursor:default}
+#result{display:block;margin:10px 0}#guide p{font-size:16px}#guide h2{margin-bottom:9px}
+@media(max-width:800px){article{display:block}aside{margin-top:20px;padding:18px}header{margin-bottom:16px}main{margin:20px auto}}
+</style>
+<main>
+<header><span class="brand">StorySmith</span><small>A narrated sketch &nbsp; / &nbsp; Offline</small></header>
+<article><section>
+<div class="eyebrow">Listen with the coach</div><h1 id="title"></h1>
+<video playsinline controls preload="auto"></video>
+<div class="row"><small id="duration"></small><button id="moment">Note this moment</button></div>
+</section>
+<aside>
+<div id="welcome"><h2>Just watch.</h2><p>After the story, I’ll tell you what I was trying to do and where I think I might have missed. See if you agree.</p>
+<button id="play" class="action">Play story</button> <button id="skip">I’ve seen it</button></div>
+<div id="guide" hidden>
+<div class="eyebrow">The intention</div><p id="intent"></p>
+<div class="eyebrow">My read</div><p id="reading"></p>
+<h2 id="question"></h2><div id="choices"></div>
+</div>
+<div id="write" hidden><textarea rows="2" id="notes" aria-label="Your comment" placeholder="Or put it in your own words…"></textarea>
+<div class="row"><button id="save" class="action">Save feedback</button><button id="reset">Clear</button></div>
+<small id="result" role="status"></small></div>
+</aside></article>
+<footer>Prepared coaching example · Synthetic narration<br>Feedback stays on this page until you save a copy. Nothing is sent.</footer>
+</main>
+<script>
+const data=/*DATA*/, el=id=>document.getElementById(id),video=document.querySelector('video')
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+video.src='data:video/mp4;base64,'+data.film
+for(const id of ['title','intent','reading','question'])el(id).textContent=data[id]
+el('duration').textContent=clock(data.seconds)+' · Use the player to replay any moment.'
+let choice=''
+const notes=el('notes')
+function sync(){
+ for(const b of el('choices').children)b.setAttribute('aria-pressed',String(choice===b.textContent))
+ el('save').disabled=!choice&&!notes.value.trim()
+ el('result').textContent=''
+}
+for(const option of data.options){
+ const b=document.createElement('button');b.textContent=option
+ b.onclick=()=>{choice=choice===option?'':option;sync()}
+ el('choices').append(b)
+}
+function reveal(){
+ el('welcome').hidden=true
+ el('guide').hidden=el('write').hidden=false
+}
+video.onended=reveal
+el('skip').onclick=()=>{video.pause();reveal()}
+el('play').onclick=()=>video.play()
+el('moment').onclick=()=>{
+ video.pause();el('write').hidden=false
+ notes.value+=(notes.value?'\n':'')+'['+clock(video.currentTime)+'] '
+ sync();notes.focus()
+}
+notes.oninput=sync
+el('reset').onclick=()=>{choice='';notes.value='';sync()}
+el('save').onclick=()=>{
+ const link=document.createElement('a')
+ const content=['# '+data.title,'Guided feedback · '+data.key,'Intention',data.intent,'Coach interpretation',data.reading,data.question,'Listener selection',choice||'None','Listener comment',notes.value||'None'].join('\n\n')
+ link.href=URL.createObjectURL(new Blob([content],{type:'text/markdown'}))
+ link.download='guided-feedback.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+ el('result').textContent='Copy prepared. Share it with your coach if you like.'
+}
+sync()
+</script></html>

@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "approved": false,
+  "title": "Three calls",
+  "audience": "A fictional customer service leadership team",
+  "before": "Shorter conversations mean better service.",
+  "after": "Check whether the customer had to call again.",
+  "resistance": "Fast answers do matter.",
+  "success": "Someone volunteers to review repeat calls.",
+  "targetSeconds": 40,
+  "choice": "listen",
+  "reason": "Let the room hear a familiar measure from the other end of the line.",
+  "previewSpeed": 0.92,
+  "previewGap": 0.28,
+  "routes": [
+    {
+      "id": "listen",
+      "opening": "On Tuesday, we answered three calls.",
+      "turn": "The same customer made all three.",
+      "close": "Did she have to call again?",
+      "tradeoff": "A single case raises a question. It cannot measure prevalence."
+    }
+  ],
+  "sources": [],
+  "open": [
+    "This is an invented example. Use verified figures for a real meeting."
+  ],
+  "beats": [
+    {
+      "id": "call0",
+      "chapter": "Three calls",
+      "cue": "Three calls",
+      "spoken": "On Tuesday, we answered three calls. Each one took less than a minute.",
+      "visual": "Three green marks.",
+      "delivery": "Let the third mark settle.",
+      "effect": "Let speed sound like success.",
+      "pause": 1.1,
+      "sources": [],
+      "dependsOn": []
+    },
+    {
+      "id": "call1",
+      "chapter": "One customer",
+      "cue": "One customer",
+      "spoken": "The first was from Nora. So was the second. So was the third.",
+      "visual": "A single red phone.",
+      "delivery": "Leave a breath between calls.",
+      "effect": "Let the room discover the repeat caller.",
+      "pause": 1.25,
+      "sources": [],
+      "dependsOn": [
+        "call0"
+      ]
+    },
+    {
+      "id": "call2",
+      "chapter": "The afternoon",
+      "cue": "The afternoon",
+      "spoken": "Our report says we spent less than three minutes on her problem. Nora spent all afternoon.",
+      "visual": "Sunlight moves across the table.",
+      "delivery": "Give afternoon the full weight of the contrast.",
+      "effect": "Shift perspective to the customer.",
+      "pause": 1,
+      "sources": [],
+      "dependsOn": [
+        "call1"
+      ]
+    },
+    {
+      "id": "call3",
+      "chapter": "The question",
+      "cue": "The question",
+      "spoken": "This week, let’s listen to ten repeat calls. Alongside how quickly we answered, let’s ask one more question. Did she have to call again?",
+      "visual": "The handset rests in silence.",
+      "delivery": "Look up. Give someone the chance to volunteer.",
+      "effect": "Invite a small investigation.",
+      "pause": 2,
+      "sources": [],
+      "dependsOn": [
+        "call2"
+      ]
+    }
+  ]
+}
