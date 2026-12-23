@@ -6,7 +6,7 @@
 
 ## Watch the film. Then take over.
 
-[Download the interactive story](https://github.com/SwePalm/storysmith/raw/refs/heads/main/demo/Three-calls.html) and open the file in Chrome. If GitHub shows a file page, choose **Download raw file**. Already have the repository? Open [Three calls locally](demo/Three-calls.html).
+[Download StorySmith (ZIP)](https://github.com/SwePalm/storysmith/archive/refs/heads/main.zip), unzip it, then open **demo/Three-calls.html** in Chrome. The film and the interactive rehearsal are both inside that file. No installation or API key is needed.
 
 1. Watch the 80-second film.
 2. Select **Rehearse the story**. The narration goes quiet. Try Nora’s line in your own words. Change the text beside the picture.
