@@ -5,34 +5,10 @@ import { pathToFileURL } from "node:url";
 import JSZip from "jszip";
 import assert from "node:assert/strict";
 const dir = "build/calls";
-const read = (p) => JSON.parse(fs.readFileSync(p));
-const s = read("launch/calls/story.json"),
-  clock = read(dir + "/timing.json");
-fs.mkdirSync(dir + "/frames", { recursive: true });
+import { packageCalls } from "./package-calls.mjs";
+const s = JSON.parse(fs.readFileSync("launch/calls/story.json"));
 fs.mkdirSync("build/launch", { recursive: true });
-fs.writeFileSync(
-  dir + "/chapters.json",
-  JSON.stringify(clock.map((b, i) => ({ ...b, id: s.beats[i].id }))),
-);
-for (const [i, name] of ["checks", "phone", "sun", "still"].entries())
-  run("ffmpeg", [
-    "-v",
-    "error",
-    "-y",
-    "-ss",
-    String(clock[i].start + clock[i].seconds - 0.6),
-    "-i",
-    dir + "/preview.mp4",
-    "-frames:v",
-    "1",
-    dir + "/frames/" + name + ".png",
-  ]);
-run("node", [
-  "preview/package.mjs",
-  "launch/calls/story.json",
-  dir,
-  "launch/calls/slides.json",
-]);
+packageCalls("launch/calls/story.json", dir);
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const p = await browser.newPage({ viewport: { width: 1280, height: 940 } });

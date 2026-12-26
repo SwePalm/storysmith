@@ -100,14 +100,14 @@ if (delivery) {
     .replace("Story preview", "Watch film")
     .replace("Story-preview.mp4", delivery.film)
     .replace("Save preview", "Save film")
-    .replace("Draft · Local synthetic voice", delivery.label ?? "Film · Gemini narration")
-    .replace("The preview is muted", "The film is muted")
     .replace(
-      "<!--IMPORT-->",
-      '<label>Import speaking notes <input id="importWords" type="file" accept=".json"></label>',
-    );
+      "Draft · Local synthetic voice",
+      delivery.label ?? "Film · Gemini narration",
+    )
+    .replace("The preview is muted", "The film is muted");
 }
 const html = template
+  .replace("/*NARRATION*/", () => read("preview/narration.js"))
   .replace(
     "/*REHEARSAL*/",
     () => read("rehearsal/coach.js") + "\n" + read("rehearsal/session.js"),

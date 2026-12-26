@@ -121,7 +121,7 @@ dialog input {
 <div hidden id="controls"><nav><button id="record" class="go">● Record from here</button><label><input id="camera" type="checkbox"> Include camera</label><meter id="meter" min="0" max="1" hidden aria-label="Microphone level"></meter><small id="privacy" role="status">Record your voice with the illustrations. Save takes before closing this tab.</small></nav><div id="strip" role="group" aria-label="Practice a scene"></div><small id="elapsed"></small><nav><button id="prev">← Back</button><button id="repeat">Replay</button><button id="hold">Hold</button><button id="next" class="end go">Next →</button></nav>
 <small>The film is muted. Speak at your pace. Use the arrow keys to advance. Each moment holds at its end.</small>
 <footer><button id="export">Save revised story</button><label>Import speaking notes <input id="importWords" type="file" accept=".json"></label><small id="status" role="status"></small></footer>
-<small>Edits stay in your rehearsal draft. Save the story to regenerate its narration later.</small></div></section>
+<div id="revision" hidden><button class="go" id="updateVoice">Update narration</button> <small id="voiceHelp" role="status"></small></div></div></section>
 <aside id="coach" hidden><small id="position"></small><h2 id="chapter"></h2>
 <nav><button class="on" id="full">My words</button><button id="short">Cue only</button><button id="none">No prompts</button></nav>
 <textarea rows="9" aria-label="My words" id="words"></textarea><p id="cue" hidden></p><p id="tip"></p><details id="reason"><summary>What to listen for</summary><p id="effect"></p></details></aside></main>
@@ -360,13 +360,97 @@ $('prev').onclick=()=>jump(i-1);$('repeat').onclick=()=>jump(i);$('next').onclic
 $('hold').onclick=()=>{if(!v.paused)v.pause();else if(v.currentTime>=timing[i].start+timing[i].seconds-.09)jump(i);else v.play()}
 document.onkeydown=e=>{if(!live||e.target===$('words')||$('deliver')?.open)return
 if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()}
-$('words').oninput=e=>{edits[i]=e.target.value
+$('words').oninput=e=>{edits[i]=e.target.value;refreshNarration()
 try{localStorage.setItem(key,JSON.stringify(edits));$('status').textContent='Saved locally'}catch{$('status').textContent='Session only'}}
 $('export').onclick=()=>{
 if(edits.some(s=>!s.trim())){$('status').textContent='Add words to each moment first.';return}
 const draft=structuredClone(project);draft.approved=false
 draft.beats.forEach((b,j)=>{if(b.spoken!==edits[j]){b.spoken=edits[j];draft.open.push('Review sources, cue and visual timing for revised beat '+b.id)}})
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));a.download='revised-story.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+$("importWords").onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  e.target.value = "";
+  try {
+    const draft = JSON.parse(await file.text());
+    if (
+      draft.version !== project.version ||
+      draft.title !== project.title ||
+      draft.beats?.length !== beats.length ||
+      !draft.beats.every(
+        (b, j) =>
+          b.id === beats[j].id &&
+          typeof b.spoken === "string" &&
+          b.spoken.trim(),
+      )
+    )
+      throw Error(
+        "Choose a revised story from this film with the same scenes in order.",
+      );
+    const imported = draft.beats.map((b) => b.spoken);
+    if (
+      edits.some((t, j) => t !== beats[j].spoken) &&
+      !confirm("Replace your current speaking notes with the selected draft?")
+    )
+      return;
+    edits = imported;
+    refreshNarration();
+    $("words").value = edits[i];
+    try {
+      localStorage.setItem(key, JSON.stringify(edits));
+      $("status").textContent = "Speaking notes imported. Film unchanged.";
+    } catch {
+      $("status").textContent = "Imported for this session only.";
+    }
+  } catch (err) {
+    $("status").textContent = err.message;
+  }
+};
+const localVoice = typeof window.renderNarration === "function";
+function refreshNarration() {
+  const changed = edits.some((s, j) => s !== beats[j].spoken);
+  $("revision").hidden = !changed;
+  $("updateVoice").textContent = localVoice
+    ? "Update narration"
+    : "Save draft for narration";
+  if (!$("updateVoice").disabled)
+    $("voiceHelp").textContent = localVoice
+      ? "Hear your words in a new copy. This recording stays intact."
+      : "Open this story in the local studio and import your saved speaking notes.";
+  if ($("saveFilm"))
+    $("saveFilm").textContent = changed
+      ? "Download original film"
+      : "Download film";
+  if (changed) $("download").textContent = "Save original recording";
+  else $("download").textContent = deliveryInfo ? "Save film" : "Save preview";
+}
+refreshNarration();
+$("updateVoice").onclick = async () => {
+  if (!localVoice) return $("export").click();
+  if (active) {
+    $("voiceHelp").textContent = "Finish your take first.";
+    return;
+  }
+  if (edits.some((s) => !s.trim())) {
+    $("voiceHelp").textContent = "Add words to each moment first.";
+    return;
+  }
+  v.pause();
+  const snapshot = edits.slice();
+  $("updateVoice").disabled = true;
+  $("voiceHelp").textContent = "Recording and redrawing your story locally…";
+  try {
+    await window.renderNarration(snapshot);
+    $("voiceHelp").textContent = snapshot.some((s, j) => s !== edits[j])
+      ? "Your earlier wording opened in a new tab. Update again for the latest edits."
+      : "Your new recording is in a separate tab. Check the pictures against your words.";
+  } catch (e) {
+    $("voiceHelp").textContent = e.message;
+  } finally {
+    $("updateVoice").disabled = false;
+  }
+};
+
 // Treat audio energy as evidence of sound, never of words or emotion.
 function listen(samples, part, beat) {
   const span = part.end - part.start;
@@ -850,44 +934,6 @@ $("prepare").onclick = () => {
   change(true, 0);
   v.pause();
   $("camera").focus();
-};
-$("importWords").onchange = async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  e.target.value = "";
-  try {
-    const draft = JSON.parse(await file.text());
-    if (
-      draft.version !== project.version ||
-      draft.title !== project.title ||
-      draft.beats?.length !== beats.length ||
-      !draft.beats.every(
-        (b, j) =>
-          b.id === beats[j].id &&
-          typeof b.spoken === "string" &&
-          b.spoken.trim(),
-      )
-    )
-      throw Error(
-        "Choose a revised story from this film with the same scenes in order.",
-      );
-    const imported = draft.beats.map((b) => b.spoken);
-    if (
-      edits.some((t, j) => t !== beats[j].spoken) &&
-      !confirm("Replace your current speaking notes with the selected draft?")
-    )
-      return;
-    edits = imported;
-    $("words").value = edits[i];
-    try {
-      localStorage.setItem(key, JSON.stringify(edits));
-      $("status").textContent = "Speaking notes imported. Film unchanged.";
-    } catch {
-      $("status").textContent = "Imported for this session only.";
-    }
-  } catch (err) {
-    $("status").textContent = err.message;
-  }
 };
 
 </script><style>

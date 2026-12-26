@@ -69,7 +69,7 @@ function illustrate(c, b, k, t) {
       c.restore();
     }
     label("T U E S D A Y", 640, 143, 23, cream, "Arial");
-    if (t >= k.lines[1].at) label("Under a minute each.", 640, 584, 49);
+    if (t >= (k.lines[1]?.at ?? k.seconds * 0.55)) label("Under a minute each.", 640, 584, 49);
     c.restore();
     return;
   }
@@ -202,7 +202,7 @@ function illustrate(c, b, k, t) {
   c.restore();
   if (n === 2) {
     label("Under 3 min", 270, 310, 56);
-    if (t >= k.lines[1].at) label("All afternoon.", 270, 404, 58, warm);
+    if (t >= (k.lines[1]?.at ?? k.seconds * 0.55)) label("All afternoon.", 270, 404, 58, warm);
   }
   let shade = c.createRadialGradient(620, 330, 210, 630, 360, 760);
   shade.addColorStop(0, "#03161b00");

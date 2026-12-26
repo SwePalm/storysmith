@@ -33,6 +33,7 @@ const art = read(process.argv[3] || project + "/visuals.js");
 const b = await chromium.launch({ channel: "chrome" });
 try {
   const p = await b.newPage();
+  await p.context().setOffline(true);
   await p.setContent('<canvas width="1280" height="720"></canvas>');
   await p.addScriptTag({ content: art });
   await p.evaluate(

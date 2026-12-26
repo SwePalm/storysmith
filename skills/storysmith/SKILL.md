@@ -35,6 +35,8 @@ Never describe a written scene as rendered media or a timing estimate as a recor
 
 In a StorySmith checkout with preview/README.md, follow that local pipeline after validation. Generate a small deterministic canvas illustration program from the chosen beats. Keep the shot plan internal unless requested. Avoid requiring a storyboard decision. Match motion to speech, delay answers to rhetorical questions, and let silence hold. Review the rendered film and return the portable rehearsal player alongside it. If the tools are unavailable, distinguish the missing render from the completed spoken draft.
 
+When a speaker wants to hear revised words, use the local studio in preview/README.md with the matching story and trusted artwork. Help them import any saved speaking notes and choose Update narration. Review the first changed scene and any downstream reveal. Preserve the original and treat each new recording as a draft. The standalone HTML can save edits for the studio. It cannot run the narrator by itself.
+
 Keep the preview inexpensive and reversible. Do not provision GPUs or use Blender, generated video or final voice services for a routine preview. A request to change a line or approve a draft does not launch final production. Preserve the accepted story separately from render artifacts.
 
 ## When the speaker asks for final production

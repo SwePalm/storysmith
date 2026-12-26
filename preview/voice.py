@@ -23,7 +23,7 @@ with sf.SoundFile(dest/"track.wav","w",rate,1) as out:
         start = out.tell()
         marks = []
         out.write(np.zeros(8400))
-        for sentence in re.split(r"(?<=[.!?])\s+",beat["spoken"].strip()):
+        for sentence in re.split(r"(?<=[.!?])\s+"," ".join(beat["spoken"].split())):
             digest = hashlib.sha256(f"v3:{speed}:{voice}:{sentence}".encode()).hexdigest()
             clip = cache / f"{digest}.wav"
             if not clip.exists():

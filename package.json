@@ -5,6 +5,8 @@
   "scripts": {
     "test": "npm run test:stories && npm run test:demo",
     "test:stories": "node --test story.test.mjs",
+    "studio": "node preview/studio.mjs",
+    "test:studio": "node preview/studio-test.mjs",
     "preview": "node preview/build.mjs",
     "test:preview": "node preview/test.mjs",
     "test:rehearsal": "node rehearsal/test.mjs",

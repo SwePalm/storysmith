@@ -16,6 +16,20 @@ By default the model and voices are models/kokoro-v1.0.onnx and voices/voices-v1
 
 Open build/calls/StorySmith.html directly in Chrome. It contains the MP4 and the player. The film is also available as build/calls/preview.mp4. The preview stores draft words locally when possible. Practice a single moment or the full story. Use Hold to pause a reveal and Continue to resume it. Cue only and No prompts reduce reading support. The film retains its original voice and timing.
 
+## Hear your edits
+
+After the setup above, run `npm run studio` for Three calls. On a configured Mac you can also double-click **StorySmith.command**. The first render takes a little time. Chrome opens when the player is ready.
+
+1. Choose **Rehearse** and edit a scene. If you already used the standalone player, choose **Save draft for narration** there and **Import speaking notes** in the studio.
+2. Choose **Update narration**. StorySmith synthesizes the English narration locally, reuses cached sentences and redraws the scenes against the new timing. A new tab opens at your first change. Press play if Chrome pauses it.
+3. Listen for pacing and check that the artwork still tells the truth. Edit again in the new tab or save its movie. In Three calls you can also export the revised PowerPoint. Downloads go into separate StorySmith folders under your home Downloads directory.
+
+For your own preview, run `npm run studio -- projects/my-talk/story.json`. Supply a trusted visuals.js path as the next argument if it lives elsewhere. With custom artwork, allow for added or removed sentences. A change of meaning can require new artwork. The studio cannot revoice an arbitrary finished MP4.
+
+Every render creates a private build/studio-* directory with story.json, visuals.js, StorySmith.html and preview.mp4. Reopen that story.json using the studio command to resume. The original source stays intact. Revised stories require a fresh review and approval. Save unsent edits and takes before closing Chrome. Keep the launcher running during rehearsal. No API key or voice upload is required.
+
+Run `npm run test:studio` to check the draft handoff, new recording, timing, movie and PowerPoint exports with the local voice dependencies installed.
+
 ## Another story or revision
 
 1. Have the coach create a validated v1 story. Keep private projects under projects/. Give each project a unique folder name, which determines the build output directory.

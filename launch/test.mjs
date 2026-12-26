@@ -23,6 +23,12 @@ try {
   await p.click("#takeOver");
   assert.equal(await p.textContent("#chapter"), "The afternoon");
   await p.fill("#words", "I only saw a stopwatch.");
+  assert.equal(await p.textContent("#updateVoice"), "Save draft for narration");
+  const saved = p.waitForEvent("download");
+  await p.click("#updateVoice");
+  const draft = JSON.parse(await fs.readFile(await (await saved).path()));
+  assert.equal(draft.approved, false);
+  assert.equal(draft.beats[2].spoken, "I only saw a stopwatch.");
   await p.click("#share");
   await p.fill("#deckTitle", "One afternoon");
   const [d] = await Promise.all([p.waitForEvent("download"), p.click("#ppt")]);
