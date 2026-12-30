@@ -51,6 +51,8 @@ When a comparison is worth showing, write the optional `why` object described in
 
 For a complete talk, create the companion's validated project with a readable rehearsal copy and play it back as described below. Without the playback, the speakable draft is the deliverable. For a narrow question, answer it directly. Keep machinery out of the conversation. Distinguish a proposed first-person line from a verified experience. Give the speaker one useful rehearsal experiment tied to a specific moment. If reviewing an actual take, identify one strength and one change supported by what you observed. Don't infer confidence or audience response from a transcript.
 
+For longer facilitated talks, time the spoken track separately from discussion, demonstration and decisions. Provide a live running order with a fallback if the demo is unavailable.
+
 For a revision, read the current project, preserve unrequested copy and IDs, save a new version, and reset approval. If moving a reveal spoils a question, demonstrate the consequence and offer a repair they can accept or leave. Distinguish a saved draft from explicit approval. Treat preferences as local unless the speaker authorizes wider use.
 
 Never describe a written scene as rendered media or a timing estimate as a recorded performance.
@@ -80,8 +82,6 @@ While the pictures are being made, the speaker can already read the talk and cho
 
 Use the story-production skill and the selected project revision. Start from the words chosen in the playback. Rehearsal edits may exist only in the speaker’s local draft. If a revised story was provided, check that its lines and scene dependencies are reflected in the final voice and edit. Keep the approved preview available for comparison.
 
-## Field testing
-
-For a listening test in a StorySmith checkout follow field/README.md. Group only material cleared for the same audience. Default to guided feedback after the listener experiences the story. Explain what the arc was meant to do, offer your own reading of one moment and a specific reason it might miss. Invite an easy correction, including an alternate interpretation. A short response is sufficient. For an offline guided room write a shareable guide.json beside the story as described in field/README.md. Use unprompted recall only when that is the question being tested. Never treat agreement after a cue as spontaneous recall. Distinguish a listener's words from your interpretation and from behavior observed later. Suggest a single change that can be tested. For longer facilitated talks, time the spoken track separately from discussion, demonstration and decisions. Provide a live running order with a fallback if the demo is unavailable.
+## Check a revision
 
 For feedback on a particular revision, follow the companion’s references/evaluation.md. Check what the words and visuals led the listener to expect. Carry the evaluation work yourself. Present a concrete edit and what to listen for. Keep hypotheses and actual responses separate.

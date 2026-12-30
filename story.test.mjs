@@ -101,49 +101,6 @@ test("recall isolates corrections, supports retirement and forgets deleted recor
   save([{ ...item, avoid: "" }]);
   assert.throws(() => recall(root, "one"), /Invalid/);
 });
-import { checkPlan, report } from "./field/evaluate.mjs";
-const trial = {
-  intent: "Intent",
-  question: "What changed?",
-  observation: "Prior reaction",
-  hypothesis: "Hypothesis",
-  change: "Change",
-  risk: "Risk",
-  decision: "Retest",
-  setup: { id: "call0", quote: "three calls" },
-  payoff: { id: "call3", quote: "call again" },
-};
-test("setup and payoff are tied to the words", () => {
-  checkPlan(trial, sample());
-  assert.throws(
-    () => checkPlan({ ...trial, setup: trial.payoff }, sample()),
-    /precede/,
-  );
-});
-test("evaluation separates prompted feedback and refuses mixed evidence", () => {
-  const plan = trial;
-  const films = ["c", "d"].map((key) => ({ key, title: key }));
-  const first = {
-    version: 1,
-    probe: plan.question,
-    session: "example",
-    entries: [
-      { cut: "d", step: 1, answers: ["A detail", "A guess", ""], playOrder: 1 },
-    ],
-  };
-  const md = report(plan, films, [first]);
-  assert(md.includes("No responses collected for this cut."));
-  assert(md.indexOf("A detail") < md.indexOf("A guess"));
-  assert.throws(() => report(plan, films, [first, first]), /Repeated/);
-  assert.throws(
-    () => report(plan, films, [{ ...first, probe: "Other prompt" }]),
-    /Wrong trial/,
-  );
-  first.entries[0].answers[2] = "Impossible";
-  assert.throws(() => report(plan, films, [first]), /Invalid response/);
-  first.entries[0].cut = "other";
-  assert.throws(() => report(plan, films, [first]), /Unknown/);
-});
 
 test("explanation is optional and requires a complete, grounded comparison", () => {
   const older = sample();

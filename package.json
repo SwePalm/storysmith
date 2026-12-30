@@ -12,10 +12,6 @@
     "test:rehearsal": "node rehearsal/test.mjs",
     "delivery": "node launch/studio.mjs",
     "memory": "node skills/storysmith/memory/recall.mjs",
-    "listen": "node field/build.mjs",
-    "test:listen": "node field/test.mjs",
-    "evaluate": "node field/evaluate.mjs",
-    "guided": "node field/guided.mjs",
     "test:demo": "node launch/test.mjs",
     "test:film": "node production/kit/render.mjs production/little-step/film.js --check && node production/kit/render.mjs production/little-step/film.js --jumps"
   },

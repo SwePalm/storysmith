@@ -24,6 +24,4 @@ __pycache__/
 *.webm
 *.mp4
 !demo/Three-calls.mp4
-listening-*.json
-guided-feedback.md
 revised-story.json

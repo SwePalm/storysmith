@@ -60,4 +60,4 @@ Open this folder in your agent and say “Use StorySmith to coach me.” If skil
 
 The generated media in a developer’s build folder is absent from a fresh clone. Custom rendering and production need additional local tools. Keep working drafts in projects/ and generated files in build/. Both are ignored by Git. Check what is embedded before sharing any exported file.
 
-[How coaching works](COACHING.md) · [Listener feedback](field/README.md) · [Rebuild Three calls](launch/README.md)
+[How coaching works](COACHING.md) · [Rebuild Three calls](launch/README.md)

@@ -7,6 +7,6 @@ Run [the preview build](../preview/README.md) or refresh an existing render with
 3. Listen to the take. Try giving the room a breath after Nora’s third call. Record again from that scene. Switch between the two attempts. Decide which question you would rather answer.
 4. Save the take you want to keep. Recordings stay in memory until deleted or the tab is closed. Saved recordings are local video files. Camera recording is optional. Keep the tab foregrounded while recording. A browser may suspend the recording if you switch away.
 
-The player estimates quiet intervals from the microphone and compares scene durations. Background noise and leading or trailing silence can skew the results. The delivery suggestion comes from the story. For feedback on actual words, share a saved take with the story-rehearsal skill locally. Ask it to find a phrase worth keeping and one moment to try again. Review transcription errors before using wording in a draft.
+The player compares how long a scene took with your previous attempt. The delivery suggestion comes from the story. For feedback on actual words, share a saved take with the story-rehearsal skill locally. Ask it to find a phrase worth keeping and one moment to try again. Review transcription errors before using wording in a draft.
 
-Run `npm run test:rehearsal` after packaging. The test uses a simulated microphone with a known quiet interval, never the real microphone. Test recordings remain in the ignored build directory.
+Run `npm run test:rehearsal` after packaging. The test uses a simulated microphone, never the real microphone. Test recordings remain in the ignored build directory.

@@ -61,7 +61,6 @@ async function capture() {
   const take = {
     camera: $("camera").checked,
     state: "waiting",
-    samples: [],
     parts: [{ beat: i, start: 0 }],
   };
   active = take;
@@ -142,7 +141,6 @@ async function capture() {
       const blob = new Blob(chunks, { type: rec.mimeType });
       takes.push({
         parts: take.parts,
-        samples: take.samples,
         id: ++serial,
         url: URL.createObjectURL(blob),
         ext: blob.type.includes("mp4") ? "mp4" : "webm",
@@ -169,7 +167,6 @@ async function capture() {
       for (const a of waveform) power += a * a;
       const rms = Math.sqrt(power / waveform.length),
         t = seconds();
-      take.samples.push({ t, rms });
       $("meter").value = Math.min(1, rms * 8);
       $("record").textContent = "■ Stop  " + stamp(t);
     };
@@ -227,7 +224,6 @@ function showPart(j) {
     btn.classList.toggle("on", k === j),
   );
   $("moment").textContent = beat.chapter;
-  $("feedback").textContent = listen(selected.samples, part, beat);
   $("experiment").textContent = beat.delivery;
   $("focus").textContent = beat.effect;
   const earlier = takes
@@ -256,7 +252,7 @@ shot.ontimeupdate = () => {
     return;
   }
   if (!selected) return;
-  const j = selected.parts.findLastIndex((p) => p.start <= shot.currentTime);
+  const j = selected.parts.findLastIndex((p) => p.start <= shot.currentTime + 0.05);
   if (j >= 0 && j !== partIndex) showPart(j);
 };
 function leaveReview() {

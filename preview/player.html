@@ -23,7 +23,7 @@ textarea{width:100%;padding:12px;background:#172536;border:1px solid #48627e;col
 #record{min-width:145px}meter{width:80px}#privacy{flex:1;min-width:200px}
 #review h3{color:#ffcb90;font-size:13px;font-weight:600;letter-spacing:.04em}
 #review aside{padding:10px 0}
-#feedback{font:23px/1.35 Georgia}
+#comparison{display:block;margin-top:14px}
 #discard{color:#efad9a}#parts button{font-size:13px;padding:8px 11px}
 #display {
   position: relative;
@@ -62,9 +62,9 @@ textarea{width:100%;padding:12px;background:#172536;border:1px solid #48627e;col
 <video id="playback" controls playsinline></video>
 <nav id="parts" aria-label="Listen by scene"></nav>
 <footer><a id="saveTake" download>Save take</a><button id="discard">Delete this take</button></footer>
-<small>Unsaved recordings disappear when this page closes. Timing feedback uses microphone levels only. Room noise can mask pauses.</small></section>
+<small>Unsaved recordings disappear when this page closes.</small></section>
 <aside><small>LISTEN BACK</small><h2 id="moment"></h2>
-<button id="listen">Listen to this moment</button><p id="feedback"></p><small id="comparison"></small>
+<button id="listen">Listen to this moment</button><small id="comparison"></small>
 <h3>Try this next</h3><p id="experiment"></p>
 <button class="go" id="retry">Practice this moment again →</button>
 <details style="margin-top:18px"><summary>What to listen for</summary><p id="focus"></p></details>

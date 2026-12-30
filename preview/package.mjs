@@ -125,10 +125,7 @@ if (delivery) {
 const html = template
   .replace("</style>", () => read("preview/why.css") + "</style>")
   .replace("/*WHY*/", () => read("preview/why.js"))
-  .replace(
-    "/*REHEARSAL*/",
-    () => read("rehearsal/coach.js") + "\n" + read("rehearsal/session.js"),
-  )
+  .replace("/*REHEARSAL*/", () => read("rehearsal/session.js"))
   .replace("/*DATA*/", () =>
     JSON.stringify({
       project,

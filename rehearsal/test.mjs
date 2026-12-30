@@ -14,8 +14,6 @@ execFileSync("ffmpeg", [
   dir + "/preview.mp4",
   "-t",
   "5",
-  "-af",
-  "volume=0:enable=between(t\\,1.0\\,2.4)",
   "-ar",
   "48000",
   "-ac",
@@ -51,7 +49,6 @@ try {
   await p.click("#record");
   await p.waitForSelector("#review");
   assert.equal(await p.locator("#parts button").count(), 2);
-  console.log(await p.innerText("#feedback"));
   await p.screenshot({ path: dir + "/review.png" });
   await p.click("#listen");
   await p.waitForFunction(() => !document.querySelector("#playback").paused);
