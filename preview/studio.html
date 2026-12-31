@@ -48,8 +48,10 @@ textarea{display:block;width:100%;min-height:112px;padding:12px 14px;background:
 .go:disabled{opacity:.5}
 #keep{display:flex;gap:22px;min-height:40px;margin-top:4px}
 #note{min-height:22px;margin:4px 0 0;color:var(--quiet);font-size:14px}
+/* A long talk has more pictures than fit: they scroll under the big one. */
+#bar.long{position:relative;max-height:max(150px,calc(100vh - 20px - min(56vw,1296px)*.3575 - 110px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#33455a transparent}
 @media(prefers-reduced-motion:reduce){.board img{transition:none}}
-@media(max-width:860px){body{padding:0 16px 32px}main{display:block}#film{top:0;z-index:1;margin-bottom:14px;background:var(--night)}#note{margin:0}.words{font-size:19px}#big{width:64px;height:64px}h1{font-size:32px}#bar.board{gap:6px}}
+@media(max-width:860px){body{padding:0 16px 32px}main{display:block}#film{top:0;z-index:1;margin-bottom:14px;background:var(--night)}#note{margin:0}.words{font-size:19px}#big{width:64px;height:64px}h1{font-size:32px}#bar.board{gap:6px}#bar.long{max-height:17vw}.words span{scroll-margin-top:80vw}}
 </style>
 <header><span>✳</span> StorySmith</header>
 <main>
@@ -99,8 +101,26 @@ const steps = (pictures || story.beats.map((b) => ({ beat: b.id }))).map((cut, n
 })
 if (pictures) {
   const n = pictures.length
-  $('#bar').className = 'board'
+  $('#bar').className = n > 18 ? 'board long' : 'board'
   $('#bar').style.setProperty('--cols', n > 12 ? 6 : n > 6 ? Math.ceil(n / 2) : Math.max(n, 4))
+}
+
+// While it plays, the page keeps the spoken sentence and its picture in view.
+// Someone who has scrolled away to read is left alone until they pick a place.
+const glide = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+let spoken = null, picture = null, jumped = false
+function follow(line, button) {
+  if (button && button !== picture) {
+    picture = button
+    const bar = $('#bar')
+    bar.scrollTo({ top: button.offsetTop - (bar.clientHeight - button.offsetHeight) / 2, behavior: glide })
+  }
+  if (!line || line === spoken) return
+  const at = (e) => { const { top, bottom } = e.getBoundingClientRect(); return [top / innerHeight, bottom / innerHeight] }
+  const before = spoken?.isConnected ? at(spoken) : [0.5, 0.5], [top, bottom] = at(line)
+  const reading = !jumped && (before[1] < 0 || before[0] > 1)
+  if (!reading && (top < 0.1 || bottom > 0.8)) line.scrollIntoView({ block: 'center', behavior: glide })
+  spoken = line; jumped = false
 }
 
 const scene = (t) => timing ? Math.max(0, timing.findLastIndex((x) => x.start <= t + 0.001)) : 0
@@ -174,6 +194,7 @@ function finish(film) {
 // Plays from a scene. With `only`, stops when that scene has been heard.
 function play(j, only) {
   if (!timing) return
+  jumped = true
   sound.currentTime = timing[j].start
   stopAt = only ? timing[j].start + timing[j].seconds - 0.05 : Infinity
   sound.play().catch(() => {})
@@ -266,6 +287,7 @@ function tick() {
         s.classList.toggle('said', here && !sound.paused && !!l && at >= l.at && at < l.at + l.duration + 0.15)
       })
     })
+    if (!sound.paused) follow($('.said'), steps.find((x) => x.button.classList.contains('current'))?.button)
   }
   requestAnimationFrame(tick)
 }
