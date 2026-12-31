@@ -47,6 +47,17 @@ Keep an optional explanation of one choice that matters to the audience. Connect
 
 When a comparison is worth showing, write the optional `why` object described in the story-architecture skill’s `references/format.md`. Only include material safe for everyone receiving the HTML. Revisit it after revisions. Keep private critique separate and leave direct edits intact.
 
+## Let the room hear it first
+
+When the words are settled, and before any voice or picture, let four people from the room hear the talk. A writer who reads it once more finds the right line and not what’s wrong with it. The people in the room know that.
+
+1. Write one paragraph about where they are: who’s there, what day it is, what has just happened, what the programme says. Pick four who’d really be sitting there and whose weeks differ: one who has the hardest time doing what the talk asks, one it gets handed to, one who decides, one it doesn’t seem to be about.
+2. Give each to a fresh helper of their own, on a smaller model if there is one, with only that paragraph, who they are, the talk and the words in references/first-hearing.md. Nothing about the WHY, and no hint of what you’re unsure of.
+3. Read the four answers side by side. Find the one place where most of them stopped, and make one change there: up to about 120 new words, take out what has to go, and keep the length you were asked for. No new facts, and no promises or people the speaker doesn’t have. If nothing stops them, leave the talk alone.
+4. In the new line, name what somebody does ("if you build the plan"), not what power they have, and don’t answer a doubt by telling people off for it.
+
+Do this once for each new talk. It isn’t a round of corrections. These are imagined listeners, so never present what they said as a real audience’s response. If you can’t start helpers here, skip it: going through the talk as four people yourself didn’t help.
+
 ## Hand back something to say
 
 For a complete talk, create the companion's validated project with a readable rehearsal copy and play it back as described below. Without the playback, the speakable draft is the deliverable. For a narrow question, answer it directly. Keep machinery out of the conversation. Distinguish a proposed first-person line from a verified experience. Give the speaker one useful rehearsal experiment tied to a specific moment. If reviewing an actual take, identify one strength and one change supported by what you observed. Don't infer confidence or audience response from a transcript.
@@ -61,7 +72,7 @@ Never describe a written scene as rendered media or a timing estimate as a recor
 
 The playback is the story for the speaker to watch, as a storyboard: one finished picture for every cut, a voice, and the words beside it. It exists so they can find their own version. It is also the first thing they see. Pictures that look unfinished or thrown together make people leave, so never trade the pictures for speed. Work this way in a checkout with preview/README.md.
 
-1. Settle facts, wording, order and length privately, in text. Read every line aloud in your head and fix what is unclear before any voice is made.
+1. Settle facts, wording, order and length privately, in text. Read every line aloud in your head and fix what is unclear. Then let the room hear it first, as described above, before any voice is made.
 2. For the moments that matter most, write two alternatives as the beat’s `options`, described in the story-architecture skill’s `references/format.md`. Fit them to this story, occasion and audience. Each must change something a listener would notice, stay true to the sources and still suit the picture. Label it by what it does for the room, such as “Gentler on the team”. The line in `spoken` is your recommendation and what the speaker hears first.
 3. Choose how the story should look. Choose freely for this subject, occasion and audience: any style in the world, or one you make up. Lit 3D film is one of them and no more likely than the rest. Recommend one look and make two genuinely different alternatives. Follow production/kit/storyboard.md. Use people and places that belong to this story. Give each cut one idea, delay answers to rhetorical questions and let silence hold.
 4. Show the speaker three story sheets, your recommendation first. Each is one image with six pictures of their own story, two rows of three. Show the images themselves, or open them on the speaker’s computer if the conversation can’t show pictures. Under each, give the look a plain name and one short sentence on what it does for this room. Say which one the playback uses and that they can have it in either of the others. Go on with the recommended one without waiting. Keep the shot plan, the technique and the critics to yourself.

@@ -32,6 +32,16 @@ Most people know what their talk is about, and the coach takes it from there. No
 
 That is all. No list of questions, no second round and no reminder. If they answer, the next version has it in. Nothing suggested here goes into the talk unless they say it’s true.
 
+## The room hears it first
+
+A writer who reads a talk once more finds the right line and misses what’s wrong with it. So before there is a voice or a picture, StorySmith gives the talk to four imagined people who would really be in that room, each reading on their own. Where most of them stop, it changes one place. Then it leaves the talk alone.
+
+A captain asks the management of a ferry company to let anyone stop a departure. The draft said “Nobody has to explain it until we’re under way again.” Everyone round the table stopped there, with the same question: so who says it’s safe to sail? The line became:
+
+> They say stop, and they say what they saw. The captain still decides when we sail. But nobody has to prove they were right.
+
+These are imagined listeners. They find holes in a talk. They can’t tell you how a real audience will respond.
+
 ## The choices worth offering
 
 In *Three calls*, the turn says “Our report says we spent less than three minutes on her problem. Nora spent all afternoon.” The author can also hear “We were quick every time. Nora still spent all afternoon,” which is gentler on the team, or “Under three minutes for us. All afternoon for Nora,” which is more direct. All three are true to the same example. The choice depends on who is in the room, and the author knows that best. If none fits, they type their own.
