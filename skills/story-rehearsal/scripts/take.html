@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Your take</title>
+  <style>
+    :root {
+      --night: #0c141e;
+      --line: #ffffff24;
+      --cream: #ffe9ce;
+      --quiet: #a9b8c5;
+      --warm: #ffd297;
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      padding: 0 24px 56px;
+      max-width: 1120px;
+      background: var(--night);
+      color: var(--cream);
+      font: 16px/1.5 system-ui;
+    }
+    header {
+      padding: 18px 0;
+      font: bold 21px Georgia;
+    }
+    header span {
+      color: #ff935a;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    :focus-visible {
+      outline: 2px solid var(--warm);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #152334;
+      min-height: min(62vh, 560px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px clamp(20px, 6vw, 72px);
+    }
+    #stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s;
+    }
+    #stage:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        #0c141ef2 28%,
+        #0c141e80 62%,
+        #0c141e1a
+      );
+    }
+    #stage > div {
+      position: relative;
+      z-index: 1;
+      max-width: 24em;
+    }
+    .line {
+      margin: 0;
+      font: normal clamp(25px, 3.6vw, 42px)/1.22 Georgia;
+      letter-spacing: -0.01em;
+      opacity: 0.5;
+      transition: opacity 0.25s;
+    }
+    .line.on,
+    .rest .line {
+      opacity: 1;
+    }
+    /* The silence is the empty space between the lines. It opens as it's heard. */
+    #gap {
+      position: relative;
+      height: var(--h, 10px);
+      margin: 14px 0;
+    }
+    #gap i {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: var(--p, 100%);
+      background: var(--warm);
+      border-radius: 2px;
+    }
+    #play {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0 44px;
+    }
+    #play button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 22px 12px 18px;
+      border-radius: 26px;
+      border: 1px solid var(--warm);
+      font-weight: 600;
+    }
+    #play button svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+    #play .main {
+      background: var(--warm);
+      color: #111922;
+    }
+    #play .on svg {
+      animation: b 1s infinite alternate;
+    }
+    @keyframes b {
+      to {
+        opacity: 0.3;
+      }
+    }
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    li {
+      border-top: 1px solid var(--line);
+    }
+    li:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    li button {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(120px, 300px);
+      gap: 28px;
+      align-items: center;
+      width: 100%;
+      padding: 15px 2px;
+      font: 19px/1.4 Georgia;
+      color: #c9c5bd;
+    }
+    li button:hover,
+    li [aria-current="true"] {
+      color: var(--cream);
+    }
+    .bar {
+      position: relative;
+      height: 12px;
+    }
+    .bar u {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border: 1px solid #ffffff3d;
+      border-radius: 6px;
+    }
+    .bar b {
+      position: absolute;
+      inset: 0 auto 0 0;
+      min-width: 4px;
+      border-radius: 6px;
+      background: #8fb3bd;
+    }
+    .hurried .bar b {
+      background: #ff935a;
+    }
+    [aria-current="true"] .bar b {
+      background: var(--warm);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font: normal 24px Georgia;
+    }
+    #key {
+      color: var(--quiet);
+      font-size: 14px;
+      margin: 12px 0 0;
+    }
+    #stage.plain > div {
+      max-width: 34em;
+    }
+    #stage.long .line {
+      font-size: clamp(20px, 2.5vw, 29px);
+    }
+    #stage.long > div {
+      max-width: 21em;
+    }
+    #stage.long.plain > div {
+      max-width: 34em;
+    }
+    @media (max-width: 640px) {
+      #stage:after {
+        background: #0c141eb8;
+      }
+      body {
+        padding: 0 16px 40px;
+      }
+      #stage {
+        padding: 36px 20px;
+        min-height: 56vh;
+      }
+      li button {
+        grid-template-columns: minmax(0, 1fr) 84px;
+        gap: 16px;
+        font-size: 17px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <header><span>✳</span> StorySmith</header>
+  <main>
+    <section id="stage" class="rest" aria-live="off">
+      <img alt="" hidden />
+      <div>
+        <p class="line" id="a"></p>
+        <div id="gap"><i></i></div>
+        <p class="line" id="b"></p>
+      </div>
+    </section>
+    <div id="play"></div>
+    <h2>The silences in your talk</h2>
+    <ol></ol>
+    <p id="key">Outline: planned. Filled: what you gave it.</p>
+  </main>
+  <script>
+    const D = /*DATA*/ null,
+      $ = (s) => document.querySelector(s),
+      au = new Audio(),
+      PX = 62;
+    let M, V, raf;
+    document.title = D.title + ": your take";
+    const longest = Math.max(
+      ...D.moments.map((m) =>
+        Math.max(m.pause, Math.min(m.held, m.pause * 1.6)),
+      ),
+    );
+    const icon =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500v19l16-9.500z"/></svg>';
+    const len = () => (V === "with" ? M.pause : M.held);
+    function rest() {
+      cancelAnimationFrame(raf);
+      au.pause();
+      $("#stage").classList.add("rest");
+      $("#gap").style.setProperty("--p", "100%");
+      document
+        .querySelectorAll("#play .on")
+        .forEach((b) => b.classList.remove("on"));
+    }
+    function set(v) {
+      V = v;
+      $("#gap").style.setProperty("--h", Math.max(6, len() * PX) + "px");
+      $("#gap").style.setProperty("--p", "100%");
+    }
+    function show(m) {
+      rest();
+      M = m;
+      $("#a").textContent = m.before;
+      $("#b").textContent = m.after;
+      const i = $("#stage img");
+      i.hidden = !m.picture;
+      if (m.picture) i.src = m.picture;
+      $("#stage").classList.toggle("plain", !m.picture);
+      $("#stage").classList.toggle("long", m.before.length > 80);
+      set(m.with ? "with" : "said");
+      $("#play").innerHTML = m.with
+        ? `<button class="main" data-v="with">${icon}With the silence</button><button data-v="said">${icon}As you said it</button>`
+        : `<button class="main" data-v="said">${icon}Hear it</button>`;
+      document
+        .querySelectorAll("li button")
+        .forEach((b, k) => b.setAttribute("aria-current", D.moments[k] === m));
+    }
+    function play(v, b) {
+      const same = b.classList.contains("on");
+      rest();
+      if (same) return;
+      set(v);
+      b.classList.add("on");
+      $("#stage").classList.remove("rest");
+      au.src = M[v];
+      au.play();
+      const from = M.at,
+        to = v === "with" ? M.at + M.pause : M.to;
+      (function f() {
+        const t = au.currentTime;
+        $("#a").classList.toggle("on", t < to);
+        $("#b").classList.toggle("on", t >= to - 0.05);
+        $("#gap").style.setProperty(
+          "--p",
+          Math.max(0, Math.min(1, (t - from) / (to - from))) * 100 + "%",
+        );
+        raf = requestAnimationFrame(f);
+      })();
+    }
+    au.onended = rest;
+    $("#play").onclick = (e) => {
+      const b = e.target.closest("button");
+      if (b) play(b.dataset.v, b);
+    };
+    D.moments.forEach((m) => {
+      const li = document.createElement("li");
+      li.className = m.hurried ? "hurried" : "";
+      const w = (x) => Math.min(100, (x / longest) * 100) + "%";
+      li.innerHTML = `<button><span></span><span class="bar"><u style="width:${w(m.pause)}"></u><b style="width:${w(m.held)}"></b></span></button>`;
+      li.querySelector("span").textContent = m.before;
+      li.querySelector("button").setAttribute(
+        "aria-label",
+        `${m.before} You gave it ${m.held.toFixed(1)} seconds.`,
+      );
+      li.firstChild.onclick = () => {
+        show(m);
+        $("#stage").scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      $("ol").append(li);
+    });
+    // Start with the planned silence they missed the most. If they held them all, with the longest.
+    show(
+      [...D.moments].sort(
+        (x, y) =>
+          !!y.with - !!x.with ||
+          (x.with ? y.pause - y.held - x.pause + x.held : y.held - x.held),
+      )[0],
+    );
+  </script>
+</html>

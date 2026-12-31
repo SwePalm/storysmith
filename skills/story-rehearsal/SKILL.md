@@ -11,6 +11,8 @@ Help the speaker try one thing they can hear for themselves. Keep guidance in th
 
 Start from the current story, their edited words and the audience change. Pick one moment with a real consequence. Invite a first pass in their own words, a second from a cue and a third without prompts. Keep the exercise optional. Let an experienced speaker go straight to the reveal or closing line. For a beginner, suggest a short achievable first attempt. If a standalone preview exists, link it directly. Identify the scene and explain how to save a take before closing the tab.
 
+In a checkout with preview/README.md, `npm run listen -- projects/NAME/story.json` makes the talk into two sound files for a walk or the drive there. In listen.m4a the whole talk is read aloud. In take-turns.m4a a second voice gives a cue and the speaker says that part, then the same thing the other way round. Offer them once the words are chosen, and use build/studio/NAME/story.json if it exists, since it holds the speaker’s own choices. The voice reads English.
+
 ## When given a take
 
 Use only recordings supplied for review. Keep processing local unless the speaker explicitly asks for another service. A saved MP4 or WebM contains microphone audio and the rehearsal visuals. No camera footage is expected.
@@ -20,6 +22,16 @@ If a transcript is missing, run the bundled script from this skill directory wit
     node scripts/transcribe.mjs "/absolute/path/take.mp4" "/absolute/path/take.json"
 
 Default English model location is ~/.cache/hyperframes/whisper/models/ggml-small.en.bin. For another language set WHISPER_MODEL to a compatible local multilingual model and STORY_LANGUAGE to its language code. If unavailable, use supplied text, accessible media or timings and state which evidence was missing. Do not silently upload. Check names, numbers and pivotal phrases against the audio when possible. Whisper segment times are approximate. Listen before claiming something about pace, inflection or silence. Avoid attributing an intention or an audience reaction to an acoustic signal.
+
+### The silences they planned
+
+If the story has a beat with a `pause` of 1.5 seconds or more, let the speaker hear what became of those silences. Use the story with the words they chose, and add its board.json as a fourth path if the pictures live elsewhere. The page needs a new path too.
+
+    node scripts/take.mjs "/absolute/path/story.json" "/absolute/path/take.m4a" "/absolute/path/your-take.html"
+
+It works on a phone recording, a memo or a saved rehearsal. The page plays the moment a silence was hurried, as they said it and with the silence put back, in their own voice. Open it for them, or give them the file. It contains their voice, so it stays with them.
+
+Say in one or two sentences what they’ll hear. Start with a silence they held, then name the one worth trying again. Give no score or list of numbers, and ask nothing. A shorter silence can be the better choice, so leave that to them. If the script says the words had changed too much at a place, or that the recording doesn’t follow the story, claim nothing about it. It has been tested on English, with made voices and with people reading aloud.
 
 ## Give feedback
 

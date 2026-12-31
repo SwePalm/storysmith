@@ -87,6 +87,8 @@ If the speaker takes a story you have made to another room, leave the first vers
 
 Before you revise or produce anything, read `build/studio/NAME/story.json` if it exists. It holds the words the speaker chose. Those are instructions, so carry them into the next version. If a typed line no longer matches the sources or the picture, keep it, redraw what no longer fits and offer a corrected line beside it. The speaker can reload the page to see your revision.
 
+When the words are theirs, the story-rehearsal skill can turn the talk into something to listen to on a walk, and let them hear the silences in a recording of themselves. Mention it in one sentence, once, and leave it there.
+
 While the pictures are being made, the speaker can already read the talk and choose lines in text. Say so in one sentence. Everything in the playback is made on this computer. Do not provision GPUs or use paid services, generated video or final voice services for it. Choosing a line does not approve the story or launch final production.
 
 ## When the speaker asks for final production

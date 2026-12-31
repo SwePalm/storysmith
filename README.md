@@ -18,6 +18,18 @@ The fictional example works offline with synthetic narration. The film keeps its
 
 **Hear it another way.** Open **demo/Three-calls-playback.html** to watch the speaker’s talk with its words beside the picture. Choose a line, then pick another way to say it. With [StorySmith installed](preview/README.md), you can type your own words and hear those too.
 
+## From a rough thought to the room
+
+1. **You bring what you have.** A thought, some notes, or an invitation that only says “inspire us”. StorySmith looks up what it needs, finds the story and writes the talk.
+2. **Four people hear it first.** Before the talk gets a voice, four imagined listeners from your room each say where they stopped listening or stopped believing. It changes the one place that lost most of them. [See an example](COACHING.md#the-room-hears-it-first).
+3. **You watch it.** The playback has a picture for every cut, a voice, and your words beside it. You see three looks made for your story and can choose another one. Pick a line to hear it said another way, or type your own.
+4. **You make it yours.** Take the talk with you as sound and say every other part yourself. Then record yourself on your phone. Where you hurried a silence that matters, you can hear it again [in your own voice, with the silence put back](rehearsal/README.md#hear-your-silences).
+5. **You give it.** With slides, with an animated film behind you, or with nothing but the words.
+
+![A line from a talk, the silence after it drawn as a long line, and two buttons: With the silence, and As you said it.](rehearsal/your-take.jpg)
+
+Step one works in any chat, where you get the talk as text. The listeners need an assistant that can start helpers. The playback, the sound and the film are made on your own computer by [a coding agent](#for-people-using-a-coding-agent).
+
 ## Try your own story
 
 Copy this into an AI assistant that can read GitHub links. Add a rough thought, notes or a draft.
@@ -55,6 +67,8 @@ Open this folder in your agent and say “Use StorySmith to coach me.” If skil
 | Check a structured story | Node 18 or later. Run `npm run test:stories` without installing dependencies |
 | Watch the offline example | The [film and rehearsal](demo/Three-calls.html) or the [playback](demo/Three-calls-playback.html) in Chrome |
 | Watch my own story and change its words | A workspace agent and the [preview setup](preview/README.md) |
+| Practice on a walk | The same setup and [the listening files](rehearsal/README.md#practice-away-from-the-screen) |
+| Hear the silences in my own recording | ffmpeg, whisper-cli and [one command](rehearsal/README.md#hear-your-silences) |
 | Make an animated film | A workspace agent and [the film kit](production/kit/README.md) |
 | Try a PowerPoint export | Choose Deliver in the interactive story above |
 

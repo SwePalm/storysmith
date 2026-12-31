@@ -8,6 +8,7 @@
     "studio": "node preview/studio.mjs",
     "test:studio": "node preview/studio-test.mjs",
     "preview": "node preview/build.mjs",
+    "listen": "node preview/listen.mjs",
     "test:preview": "node preview/test.mjs",
     "test:rehearsal": "node rehearsal/test.mjs",
     "delivery": "node launch/studio.mjs",
