@@ -369,7 +369,7 @@ export function film({
       px = new Uint8Array(W * H * 4);
     gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
     if (label) stamp(px, label);
-    await fetch(url, { method: "POST", body: px });
+    await fetch(url, { method: "POST", body: new Blob([px]) }); // a bare array takes Chrome ten times as long
   };
   // a limb that is in one place now and another place an instant later: sampled between the frames, then halved until only a true jump is left
   window.jumps = (lim = 0.03) => {
