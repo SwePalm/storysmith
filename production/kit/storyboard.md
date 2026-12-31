@@ -20,7 +20,7 @@ The cuts are the same in every look. The camera and the staging are not: each lo
 1. One idea per picture. Most scenes need one or two. Cut where the thought turns, on the sentence that turns it.
 2. Decide what each picture says that the words do not. A picture that only repeats the words is wasted.
 3. Vary the framing for a reason: a wide to know where we are, a face for a feeling, a close object for the thing that matters. Let the last picture answer the first.
-4. Keep the reveal out of every picture before its sentence, and out of the strip as far as you can: all pictures are visible under the film.
+4. Keep the reveal out of every picture before its sentence, and out of the strip as far as you can: all pictures are visible under the film. A surprise can have two pictures from the same place: before the sentence, and on it.
 5. Pictures must stay true under every offered line. No captions or headlines. Lettering belongs only on things in the story, and only when every version says it.
 6. Nothing impossible. Where people stand, how many there are and what the clock says must hold from picture to picture. One mistake costs the listeners' trust.
 
@@ -57,16 +57,17 @@ That writes the pictures and `sheet.jpg`. Make 3D film with [its own guide](look
 
 1. Sketch all six small and side by side. Fix the staging of all of them before finishing any.
 2. Build each person once, properly, and reuse them. They must be recognisable all the way. Give them real poses with weight and hands that do something.
-3. Something new in every picture, one place for the eye to land, and the turn in the strongest contrast to the picture before.
-4. Look at every picture at full size, then at the sheet. Each must still read at a third of the screen.
-5. When the three sheets are ready, let the speaker see them. Finish the recommended look for the playback without waiting for an answer. Leave out `--only` and write to the board:
+3. Go closer than you first thought. A face, a pair of hands or the view from the floor is nearly always stronger than people standing there whole. If a picture could be a stock illustration, start it again with a bolder idea.
+4. Something new in every picture, one place for the eye to land, and the turn in the strongest contrast to the picture before.
+5. Look at every picture at full size, then at the sheet. Each must still read at a third of the screen.
+6. When the three sheets are ready, let the speaker see them. Finish the recommended look for the playback without waiting for an answer. Leave out `--only` and write to the board. In a long talk, plan every cut first, then let several agents draw a part each, with the finished six as the bar:
 
    ```sh
    node production/kit/draw.mjs projects/NAME/looks/LOOK/page.html --board projects/NAME/board
    ```
 
-6. Give the finished storyboard to one fresh critic, a new agent that has seen neither the pictures nor the code. Send [critic-board.md](critic-board.md) and a folder with the pictures, `board.json`, `sheet.jpg` and `story.json`. Nothing about your intentions. Make the one change that would lift the first impression most, repair every `BLOCKER` and `VISIBLE` fault, and look at each repair yourself.
-7. Play the single file and check that each picture lands with its sentence.
+7. Give the finished storyboard to one fresh critic, a new agent that has seen neither the pictures nor the code. Send [critic-board.md](critic-board.md) and a folder with the pictures, `board.json`, `sheet.jpg` and `story.json`. Nothing about your intentions. Make the one change that would lift the first impression most, repair every `BLOCKER` and `VISIBLE` fault, and look at each repair yourself.
+8. Play the single file and check that each picture lands with its sentence.
 
 `projects/NAME/board` always holds the look the speaker has now. If they choose another sheet, draw every cut in that look and write it there. Reloading the playback shows it.
 
