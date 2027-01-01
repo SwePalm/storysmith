@@ -1,6 +1,7 @@
 // Somebody else gives the talk: the story's own pictures on a big screen, and a presenter who says the chosen words.
 const HELP = `npm run stage -- <story.json> [board.json]          the film -> build/NAME/stage/film.mp4
   --presenter suit | overshirt    who gives it
+  --room theatre | meeting        a full house, or twelve colleagues round a table
   --sheet [3,12.5,40]             moments in one picture, to look at first -> sheet.jpg
   --still 12.5 [--angle close]    one full frame. Angles: wide both close behind faces
   --from turn --to turn           a part, by beat or by seconds into the film -> part.mp4
@@ -29,6 +30,7 @@ const { values: opt, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     presenter: { ...text, default: "suit" },
+    room: { ...text, default: "theatre" },
     sheet: text,
     still: text,
     angle: text,
@@ -39,7 +41,8 @@ const { values: opt, positionals } = parseArgs({
 });
 // Each presenter has a voice that suits them. STORY_VOICE takes another.
 const VOICES = { suit: "af_bella", overshirt: "bm_george" };
-if (!positionals[0] || !VOICES[opt.presenter]) {
+const ROOMS = ["theatre", "meeting"];
+if (!positionals[0] || !VOICES[opt.presenter] || !ROOMS.includes(opt.room)) {
   console.log(HELP);
   process.exit(1);
 }
@@ -99,6 +102,7 @@ const { outputFiles } = await build({
   write: false,
   logLevel: "error",
   format: "iife",
+  alias: { room: join(HERE, "src/rooms", opt.room) },
 });
 const scripts = {
   "/talk.js": `window.SIZE = [${W}, ${H}];\nwindow.TALK = ${JSON.stringify(talk)};`,
@@ -255,7 +259,7 @@ if (quick) {
   const wav = join(out, "sound.wav");
   const film = join(out, part ? "part.mp4" : "film.mp4");
   const voice = join(out, "voice.wav");
-  fs.writeFileSync(plan, JSON.stringify({ ...facts, voice }));
+  fs.writeFileSync(plan, JSON.stringify({ ...facts, voice, room: opt.room }));
   await python(["numpy", "scipy"], join(HERE, "sound.py"), plan, wav);
   const seconds = (to - from) / FPS;
   await run("ffmpeg", [

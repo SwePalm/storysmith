@@ -21,11 +21,11 @@ import {
 import { hand } from "../../../production/kit/poses.js";
 import * as suit from "./presenters/suit.js";
 import * as overshirt from "./presenters/overshirt.js";
+import { EYES } from "room/look.js";
 import { acting } from "./acting.js";
 import { cue } from "./cue.js";
 
-const SCREEN = [0.2, 2.9, -4.7], // where they look when they look at it
-  LEG = 1.55,
+const LEG = 1.55,
   TOP = 1.18 + LEG - 0.025, // the root of the neck
   ARM = 0.66;
 const noise = (t, k) =>
@@ -180,7 +180,8 @@ const plan = {
   weight: [],
   blinks: [],
 };
-const facing = (x, z) => THREE.MathUtils.radToDeg(Math.atan2(-x, 5 - z)) * 0.5;
+const facing = (x, z) =>
+  THREE.MathUtils.radToDeg(Math.atan2(-x, EYES.middle - z)) * 0.5;
 const stance = (x, z, f, w = 1) => {
   // where the two feet stand: a little apart, one ahead of the other
   const a = rad(f),
@@ -291,15 +292,7 @@ export function rehearse(quiet, glances) {
       );
   });
   // eyes: a new part of the room with each sentence and at some commas
-  const spots = [
-      [-2.2, 0.35, 3.4],
-      [1.4, 0.4, 5.2],
-      [0.6, 0.5, 6.0],
-      [2.4, 0.35, 4.6],
-      [-1.0, 0.45, 5.2],
-      [0.4, 0.35, 3.0],
-      [-3.3, 0.4, 4.6],
-    ],
+  const spots = EYES.room,
     auto = [[-5, spots[2]]];
   let q = 2;
   const go = (t) => {
@@ -509,7 +502,7 @@ export function pose(t) {
     .filter((k) => k[0] <= t + 0.01 || k[0] < 0)
     .map(([a, to]) => [
       a,
-      to === "screen" ? SCREEN : to,
+      to === "screen" ? EYES.screen : to,
       { turn: 0.78, dur: 0.5, lag: 0.1, dip: 0.7 },
     ]);
   K.S.position.copy(root);

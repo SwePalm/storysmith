@@ -16,15 +16,19 @@ import {
 import { person, jacket } from "../../../production/kit/people.js";
 import { sit, hand } from "../../../production/kit/poses.js";
 import { mouth } from "../../../production/kit/acting.js";
-import { SEATS, room } from "./set.js";
+import { room, mirrored } from "./rooms/build.js";
+import { SEATS } from "room/room.js";
 import { thin } from "./thin.js";
-import { PEOPLE } from "./looks.js";
+import { PEOPLE, EYES } from "room/look.js";
 const S = 0.472;
 const h01 = (n) => {
   const x = Math.sin(n * 91.7 + 3.1) * 24634.6345;
   return x - Math.floor(x);
 };
 const pick = (a, n) => a[Math.floor(h01(n) * a.length)];
+// few people, all seen up close: deal the looks out, so nobody is like anybody else
+const deal = (a, n, i, step, from) =>
+  PEOPLE.close ? a[(n * step + from) % a.length] : pick(a, n * 3 + i);
 const SKIN = [
     "#e2a67e",
     "#d79a74",
@@ -104,7 +108,7 @@ const melt = (meshes, inv, cap = 0.2) => {
         if (a < 0.62) [r, gg, b] = [0.03, 0.017, 0.01];
         else [r, gg, b] = [0.45, 0.42, 0.38];
       }
-      // they're in the dark: skin and pale clothes never compete with the stage
+      // when they're in the dark, skin and pale clothes never compete with the stage
       const top = Math.max(r, gg, b, 1e-4),
         q = (cap * (1 - Math.exp(-top / cap))) / top;
       c.set([r * q, gg * q, b * q], i * 3);
@@ -154,19 +158,19 @@ export function fill() {
   SEATS.forEach((seat, n) => {
     if (h01(n + 0.5) < PEOPLE.empty && seat.r > 1) return;
     const hero = seat.r < FACES;
-    DETAIL.q = seat.r < 3 ? 0.46 : hero ? 0.36 : 0.2;
-    DETAIL.hair = seat.r < 3 || seat.r > 9 ? 0.65 : 0.42;
-    const cut = pick(CUTS, n * 3 + 1),
+    DETAIL.q = PEOPLE.close ? 0.6 : seat.r < 3 ? 0.46 : hero ? 0.36 : 0.2;
+    DETAIL.hair = PEOPLE.close ? 0.65 : seat.r < 3 || seat.r > 9 ? 0.65 : 0.42;
+    const cut = deal(CUTS, n, 1, 5, 4),
       man = ["crop", "thin", "shaved"].includes(cut),
-      hairC = pick(HAIR, n * 3 + 2),
-      top = pick(PEOPLE.tops, n * 3 + 3),
+      hairC = deal(HAIR, n, 2, 3, 6),
+      top = deal(PEOPLE.tops, n, 3, 5, 3),
       K = person({
         world,
         cheat: 0,
         cut,
         hair: hairC,
         hairSheen: "#ffffff",
-        skin: pick(SKIN, n * 3 + 4),
+        skin: deal(SKIN, n, 4, 3, 1),
         top,
         trousers: "#22262e",
         jaw: man ? 0.75 : 0.25,
@@ -195,54 +199,56 @@ export function fill() {
       jacket(K, pick(PEOPLE.jackets, n + 12), { open: 0.4 });
     // hands in the lap, arms crossed, hands on the knees, leaning forward
     const h = 0.95,
-      way = Math.floor(h01(n + 13) * 4),
+      way = PEOPLE.ways?.[n] ?? Math.floor(h01(n + 13) * 4),
       lean = way === 3 ? 0.3 : -0.06 + 0.1 * h01(n + 14),
       y = h + 1.15;
-    const hands = [
-      [1, -1].map((s) =>
-        hand(0.07 * s, h + 0.34, 0.46 + 0.05 * s, s, "fist", {
-          to: "flat",
-          u: 0.5,
-          in: -1.1,
-          palm: 0.4,
-          up: -1,
-        }),
-      ),
+    const hands =
+      seat.hands?.(way, S) ||
       [
-        hand(-0.14, y - 0.62, 0.42, 1, "fist", {
-          to: "flat",
-          u: 0.4,
-          in: -1.4,
-          palm: 0.9,
-          up: -0.7,
-        }),
-        hand(0.12, y - 0.56, 0.47, -1, "fist", {
-          to: "flat",
-          u: 0.4,
-          in: -1.4,
-          palm: 0.9,
-          up: -0.7,
-        }),
-      ],
-      [1, -1].map((s) =>
-        hand(0.24 * s, h + 0.33, 0.62, s, "flat", {
-          to: "fist",
-          u: 0.3,
-          in: -0.3,
-          pitch: -0.2,
-          up: -1.2,
-        }),
-      ),
-      [1, -1].map((s) =>
-        hand(0.08 * s, h + 0.4, 0.74 + 0.05 * s, s, "fist", {
-          to: "flat",
-          u: 0.5,
-          in: -1.1,
-          palm: 0.5,
-          up: -1,
-        }),
-      ),
-    ][way];
+        [1, -1].map((s) =>
+          hand(0.07 * s, h + 0.34, 0.46 + 0.05 * s, s, "fist", {
+            to: "flat",
+            u: 0.5,
+            in: -1.1,
+            palm: 0.4,
+            up: -1,
+          }),
+        ),
+        [
+          hand(-0.14, y - 0.62, 0.42, 1, "fist", {
+            to: "flat",
+            u: 0.4,
+            in: -1.4,
+            palm: 0.9,
+            up: -0.7,
+          }),
+          hand(0.12, y - 0.56, 0.47, -1, "fist", {
+            to: "flat",
+            u: 0.4,
+            in: -1.4,
+            palm: 0.9,
+            up: -0.7,
+          }),
+        ],
+        [1, -1].map((s) =>
+          hand(0.24 * s, h + 0.33, 0.62, s, "flat", {
+            to: "fist",
+            u: 0.3,
+            in: -0.3,
+            pitch: -0.2,
+            up: -1.2,
+          }),
+        ),
+        [1, -1].map((s) =>
+          hand(0.08 * s, h + 0.4, 0.74 + 0.05 * s, s, "fist", {
+            to: "flat",
+            u: 0.5,
+            in: -1.1,
+            palm: 0.5,
+            up: -1,
+          }),
+        ),
+      ][way];
     const as = {
       h,
       lean,
@@ -286,7 +292,7 @@ export function fill() {
       toHead = new THREE.Matrix4().makeTranslation(-neck.x, -neck.y, -neck.z);
     const put = (list, m, into, inv, cell, shut) => {
       if (!list.length) return;
-      const g = melt(list, inv, hero ? 0.3 : 0.2);
+      const g = melt(list, inv, PEOPLE.cap || (hero ? 0.3 : 0.2));
       if (shut)
         g.setAttribute("shut", new THREE.Float32BufferAttribute(shut, 3));
       const slim = thin(g, cell),
@@ -298,6 +304,7 @@ export function fill() {
         q.updateMorphTargets();
       }
       q.castShadow = q.receiveShadow = true;
+      if (PEOPLE.close) mirrored(q);
       into.add(q);
       return q;
     };
@@ -332,9 +339,28 @@ export function fill() {
       );
       head.add(glints);
     }
-    put(all[0], cloth, body, new THREE.Matrix4(), hero ? 0.004 : 0.007);
-    const face = put(all[1], cloth, head, toHead, hero ? 0.0016 : 0.005, shut);
-    put(all[2], hair, head, toHead, seat.r < 6 || seat.r > 9 ? 0.003 : 0.005);
+    put(
+      all[0],
+      cloth,
+      body,
+      new THREE.Matrix4(),
+      PEOPLE.close ? 0.0045 : hero ? 0.004 : 0.007,
+    );
+    const face = put(
+      all[1],
+      cloth,
+      head,
+      toHead,
+      PEOPLE.close ? 0.0014 : hero ? 0.0016 : 0.005,
+      shut,
+    );
+    put(
+      all[2],
+      hair,
+      head,
+      toHead,
+      PEOPLE.close ? 0.003 : seat.r < 6 || seat.r > 9 ? 0.003 : 0.005,
+    );
     head.position.copy(neck);
     body.add(head);
     body.position.set(
@@ -342,6 +368,11 @@ export function fill() {
       seat.y,
       seat.z + 0.1,
     );
+    if (seat.turn) {
+      // against the back of a chair that isn't turned straight to the front
+      body.position.x = seat.x - 0.1 * Math.sin(seat.turn);
+      body.position.z = seat.z + 0.1 * Math.cos(seat.turn);
+    }
     body.rotation.y = Math.PI;
     room.add(body);
     people.push({
@@ -352,6 +383,7 @@ export function fill() {
       glints,
       at: body.position.clone(),
       tall: neck.y,
+      turn: seat.turn || 0,
     });
     K.S.removeFromParent();
     K.S.traverse((m) => m.geometry?.dispose());
@@ -375,6 +407,7 @@ const blink = (t, n) => {
         ? 1
         : 1 - (a - 0.11) / 0.15;
 };
+const FOLLOW = PEOPLE.close ? [0.07, 0.8] : [0.22, 0.62]; // how far the body and the head turn
 // eyes on the speaker, now and then on the screen when something is there to see
 export function watch(t, speakerAt, screen) {
   for (const p of people) {
@@ -382,22 +415,22 @@ export function watch(t, speakerAt, screen) {
       w =
         ss(0.0, 0.5, wave(t * 1.6, p.n * 1.37) - 0.15 + 0.5 * h01(p.n + 30)) *
         screen,
-      x = lerp(late.x, 0.3, w),
-      z = lerp(late.z, -4.7, w),
-      y = lerp(1.5, 2.9, w),
+      x = lerp(late.x, EYES.seats[0], w),
+      z = lerp(late.z, EYES.seats[2], w),
+      y = lerp(1.5, EYES.seats[1], w),
       dx = x - p.at.x,
       dz = p.at.z - z,
-      yaw = Math.atan2(dx, dz),
+      yaw = Math.atan2(dx, dz) - p.turn,
       up = Math.atan2(y - (p.at.y + p.tall), Math.hypot(dx, dz)),
       s = wave(t, p.n);
     p.body.rotation.set(
       0.012 * wave(t * 0.7, p.n + 9),
-      Math.PI - yaw * 0.22,
+      Math.PI - p.turn - yaw * FOLLOW[0],
       0.016 * s,
     );
     p.head.rotation.set(
       -up * 0.75 - 0.05 + 0.03 * wave(t * 0.9, p.n + 3),
-      -yaw * 0.62 + 0.05 * wave(t * 0.8, p.n + 5),
+      -yaw * FOLLOW[1] + 0.05 * wave(t * 0.8, p.n + 5),
       0.07 * (h01(p.n + 20) - 0.5) + 0.03 * s,
       "YXZ",
     );
