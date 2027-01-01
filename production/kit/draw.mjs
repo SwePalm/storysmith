@@ -3,6 +3,7 @@ const HELP = `node production/kit/draw.mjs <page.html> --board <folder> [--only 
   Writes one 1920x1080 still per cut, board.json for the playback and sheet.jpg.
   The page lists its cuts in window.board and draws number window.cut, where 1 is the first.
   It may set window.ready = false at the start and true when the picture is finished.
+  With window.long it also writes the long picture that rolls between the cuts (long-picture.md).
   "three" can be imported by name, and the 3D kit as "/kit/people.js".
   Use --scale 1 for heavy shaders.`;
 import http from "node:http";
@@ -13,6 +14,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { finishBoard, still } from "./tile.mjs";
+import { drawLong, W } from "./long.mjs";
 
 const arg = (k, d) =>
   process.argv.includes("--" + k)
@@ -89,7 +91,7 @@ try {
     },
   );
   // Every cut gets a fresh page, so nothing leaks from one picture to the next.
-  async function draw(cut, use) {
+  async function draw(cut, use, part = {}) {
     const p = await context.newPage();
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.stack || e.message));
@@ -97,7 +99,10 @@ try {
       if (r.status() >= 400 && !r.url().endsWith("/favicon.ico"))
         errors.push("missing: " + r.url());
     });
-    await p.addInitScript((n) => (window.cut = n), cut);
+    await p.addInitScript((set) => Object.assign(window, set), {
+      cut,
+      ...part,
+    });
     await p.goto(`${origin}/${encodeURIComponent(path.basename(page))}`, {
       timeout: 180000,
     });
@@ -105,27 +110,37 @@ try {
       .waitForFunction(() => window.ready !== false, null, { timeout: 180000 })
       .catch(() => errors.push("window.ready never became true"));
     await p.evaluate(() => document.fonts.ready);
-    if (errors.length) throw Error(`Picture ${cut}: ${errors.join("\n")}`);
+    if (errors.length)
+      throw Error(`Picture ${part.name || cut}: ${errors.join("\n")}`);
     const result = await use(p);
     await p.close();
     return result;
   }
-  const cuts = await draw(1, (p) => p.evaluate(() => window.board));
+  async function photograph(p, omitBackground = false) {
+    await p.waitForTimeout(200);
+    await p.screenshot({ path: shot, timeout: 180000, omitBackground });
+  }
+  function shrink(out) {
+    const small = ["-vf", "scale=1920:1080:flags=lanczos", "-q:v", "2"];
+    const input = ["-y", "-loglevel", "error", "-i", shot, ...small];
+    execFileSync("ffmpeg", [...input, "-frames:v", "1", out]);
+  }
+  const [cuts, long] = await draw(1, (p) =>
+    p.evaluate(() => [window.board, window.long]),
+  );
   if (!Array.isArray(cuts) || !cuts.length)
     throw Error("The page has no window.board with its cuts.");
+  if (long && !cuts.every(({ x }) => x >= 0 && x <= long.width - W))
+    throw Error("Every cut needs its place x in the long picture.");
   fs.mkdirSync(target, { recursive: true });
   for (let i = 0; i < cuts.length; i++) {
     if (only && !only.includes(i + 1)) continue;
-    await draw(i + 1, async (p) => {
-      await p.waitForTimeout(200);
-      await p.screenshot({ path: shot, timeout: 180000 });
-    });
-    const small = ["-vf", "scale=1920:1080:flags=lanczos", "-q:v", "2"];
+    await draw(i + 1, (p) => photograph(p));
     const out = path.join(target, still(i));
-    const input = ["-y", "-loglevel", "error", "-i", shot, ...small];
-    execFileSync("ffmpeg", [...input, "-frames:v", "1", out]);
+    shrink(out);
     console.log(out);
   }
+  if (!only) await drawLong(target, cuts, long, { draw, photograph, shrink });
   finishBoard(target, cuts);
 } finally {
   fs.rmSync(shot, { force: true });

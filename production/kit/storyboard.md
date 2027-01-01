@@ -13,6 +13,8 @@ Pick one to recommend and two genuinely different alternatives. For each, write
 - a plain name and one short sentence to the speaker about what it does for this room
 - a description for whoever draws it, in 80 words or fewer: what the look is, what it is made of, how people are shown and what to be careful with in this story
 
+A story that travels, or that comes back to a place it has already shown, can also be told as [one long picture](long-picture.md) that rolls past while the speaker talks. Any look can be drawn that way. Make it one of the three when the story asks for it.
+
 ## The cuts
 
 The cuts are the same in every look. The camera and the staging are not: each look shows them its own way.
