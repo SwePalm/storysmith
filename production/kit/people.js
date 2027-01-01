@@ -14,6 +14,8 @@ import {
   lerp,
   rad,
   rnd,
+  seg,
+  DETAIL,
   clayTex,
   knitTex,
   canvasTex,
@@ -117,7 +119,7 @@ class Adult extends Kid {
         chub,
         age,
         lips,
-      } = { ...SHAPE, ...this },
+      } = (this.fixed ||= { ...SHAPE, ...this }),
       x = Math.abs(d.x),
       y = d.y,
       z = d.z;
@@ -202,7 +204,9 @@ class Adult extends Kid {
   shape(force) {
     if (!this.fine) {
       const old = this.hg,
-        g = (this.hg = new THREE.SphereGeometry(1, 300, 220));
+        nx = (this.nx = seg(300)),
+        ny = (this.ny = seg(220)),
+        g = (this.hg = new THREE.SphereGeometry(1, nx, ny));
       g.rotateY(-Math.PI / 2);
       this.dirs = Float32Array.from(g.attributes.position.array);
       g.setAttribute(
@@ -282,9 +286,9 @@ class Adult extends Kid {
     this.hg.computeVertexNormals();
     // weld the seam at the back, where the sphere's first and last column meet
     const N = this.hg.attributes.normal;
-    for (let j = 0; j <= 220; j++) {
-      const a = j * 301,
-        b = a + 300,
+    for (let j = 0; j <= this.ny; j++) {
+      const a = j * (this.nx + 1),
+        b = a + this.nx,
         n = V(
           N.getX(a) + N.getX(b),
           N.getY(a) + N.getY(b),
@@ -302,12 +306,15 @@ export function comb(K, o) {
   const P = [],
     N = [],
     I = [],
-    S = 8,
-    n = o.steps || 16,
+    q0 = Math.sqrt(DETAIL.q),
+    S = DETAIL.q > 0.8 ? 8 : DETAIL.q > 0.4 ? 5 : 4,
+    n = Math.max(6, Math.round((o.steps || 16) * q0)),
+    count = Math.round(o.n * Math.min(1, (DETAIL.hair || DETAIL.q) * 1.4)),
+    fat = Math.sqrt(o.n / count),
     skull = (d) => K.R(d, F0);
   let made = 0;
-  for (let i = 0; i < o.n; i++) {
-    const y = 1 - (2 * (i + 0.5)) / o.n,
+  for (let i = 0; i < count; i++) {
+    const y = 1 - (2 * (i + 0.5)) / count,
       a = i * 2.39996323,
       q = Math.sqrt(1 - y * y),
       d = V(Math.cos(a) * q, y, Math.sin(a) * q),
@@ -317,7 +324,7 @@ export function comb(K, o) {
     const len =
         (typeof o.len === "function" ? o.len(d, az) : o.len) *
         (0.85 + 0.3 * rnd()),
-      r0 = o.r * (0.75 + 0.5 * rnd()),
+      r0 = o.r * fat * (0.75 + 0.5 * rnd()),
       lift =
         (typeof o.lift === "function" ? o.lift(d) : (o.lift ?? 0.03)) *
         (0.6 + 0.8 * rnd()),
@@ -407,8 +414,8 @@ export function comb(K, o) {
   m.sheen = 0.55;
   return add(o.parent || K.hair, g, m);
 }
-const cap = (K, line, k = 1.012) => {
-  const g = new THREE.SphereGeometry(1, 520, 380);
+export const cap = (K, line, k = 1.012) => {
+  const g = new THREE.SphereGeometry(1, seg(520), seg(380));
   g.rotateY(-Math.PI / 2);
   const p = g.attributes.position,
     d = V();
@@ -596,7 +603,7 @@ export const CUT = {
     });
   },
 };
-const whiskers = (K, full, k = 1) => {
+export const whiskers = (K, full, k = 1) => {
   if (full)
     comb(K, {
       n: 3400,

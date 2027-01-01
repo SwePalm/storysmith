@@ -16,6 +16,9 @@ const ss = (a, b, x) => {
 };
 const lerp = (a, b, u) => a + (b - a) * u;
 const rad = (d) => (d * Math.PI) / 180;
+// How finely people are made. 1 for anybody we get close to, less for people far away. Set it before person().
+const DETAIL = { q: 1 },
+  seg = (n, min = 6) => Math.max(min, 2 * Math.round((n * DETAIL.q) / 2));
 let seed = 7;
 const rnd = () => {
   seed = (seed * 16807) % 2147483647;
@@ -1108,6 +1111,8 @@ function bake(g, into) {
   g.removeFromParent();
 }
 export {
+  DETAIL,
+  seg,
   THREE,
   W,
   H,

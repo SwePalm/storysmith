@@ -1,6 +1,17 @@
 // Sculpted hands: the kit's palm and finger capsules are melted into one clay surface, the way a real puppet hand is cast.
 // Import it once before any puppet is made. Every pose the kit knows still works ; h.tips may also be given by hand.
-import { THREE, V, clamp, ss, lerp, add, ik, curve3, Kid } from "./kit.js";
+import {
+  DETAIL,
+  THREE,
+  V,
+  clamp,
+  ss,
+  lerp,
+  add,
+  ik,
+  curve3,
+  Kid,
+} from "./kit.js";
 const CORN = [0, 1, 2, 3, 4, 5, 6, 7].map((c) => [c & 1, (c >> 1) & 1, c >> 2]),
   EDGE = [];
 for (let a = 0; a < 8; a++)
@@ -173,7 +184,7 @@ Kid.prototype.arm = function (i, h, bend) {
   if (!A.hand)
     ((A.hand = add(A.palm.parent, new THREE.BufferGeometry(), A.palm.material)),
       (A.hand.frustumCulled = false));
-  const key = s + JSON.stringify(h.tips);
+  const key = s + (DETAIL.q > 0.4) + JSON.stringify(h.tips);
   if (!cache.has(key)) {
     const paths = ROOT.map((r, j) => {
       const a = V(r[0], r[1], r[2] * s),
@@ -217,7 +228,11 @@ Kid.prototype.arm = function (i, h, bend) {
         [-0.025, -0.02, 0.052 * s, 0.04],
       ],
     ];
-    const g = sculpt(paths, palm, 0.0072),
+    const g = sculpt(
+        paths,
+        palm,
+        DETAIL.q === 1 ? 0.0072 : DETAIL.q > 0.4 ? 0.0085 : 0.017,
+      ),
       b = new THREE.BufferGeometry();
     b.setAttribute("position", new THREE.Float32BufferAttribute(g.P, 3));
     b.setAttribute("normal", new THREE.Float32BufferAttribute(g.N, 3));

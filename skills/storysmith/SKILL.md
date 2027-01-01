@@ -89,6 +89,8 @@ Before you revise or produce anything, read `build/studio/NAME/story.json` if it
 
 When the words are theirs, the story-rehearsal skill can turn the talk into something to listen to on a walk, and let them hear the silences in a recording of themselves. Mention it in one sentence, once, and leave it there.
 
+It can also make a film in which somebody else gives the talk on a stage, with the speaker’s own pictures and words. That helps a person who hasn’t stood on many stages. In the same message, offer it with one sentence, such as “Would you like to see someone else give it first?” Make it only if they say yes. Leave it out if the talk isn’t in English, or if they have told you they speak often and haven’t asked.
+
 While the pictures are being made, the speaker can already read the talk and choose lines in text. Say so in one sentence. Everything in the playback is made on this computer. Do not provision GPUs or use paid services, generated video or final voice services for it. Choosing a line does not approve the story or launch final production.
 
 ## When the speaker asks for final production

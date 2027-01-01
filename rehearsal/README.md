@@ -18,6 +18,27 @@ The player compares how long a scene took with your previous attempt. The delive
 
 It needs the same voice as [the playback](../preview/README.md).
 
+## See someone else give it
+
+![Three frames from a film. A presenter beside a big screen with a picture from the story, the same presenter closer, and the full room seen over the presenter’s shoulder.](stage/stage.jpg)
+
+If you haven’t stood on many stages, it can help to watch somebody else go first.
+
+```sh
+npm run stage -- projects/my-talk/story.json
+```
+
+An animated presenter gives your talk in a large room, with your pictures behind them and your silences in place. Watch when they look at the picture and when they look at the people. Count how long a pause really is. And see the room from where you’ll stand. It’s one way to give your talk. Yours may be quite different.
+
+The film is build/my-talk/stage/film.mp4. It takes around ten minutes for every minute of talk on a recent Mac, so let it work while you do something else.
+
+- **Your chosen words.** If you picked other lines in the playback, use `npm run stage -- build/studio/my-talk/story.json projects/my-talk/board/board.json`.
+- **A first look.** Add `--sheet` to get twenty moments in one picture.
+- **Another presenter.** Add `--presenter overshirt`.
+- **A part of a long talk.** Add `--from` and `--to` with the id of a beat, or with seconds into the film. `--from turn --to turn` films that beat alone.
+
+It needs the same tools and voice as [the playback](../preview/README.md), and reads English. The voice is made by a computer, so take the timing from it and leave the warmth to yourself.
+
 ## Hear your silences
 
 ![A line from a talk, the silence after it drawn as a long line, and two buttons: With the silence, and As you said it.](your-take.jpg)
@@ -36,4 +57,4 @@ We tried it on 268 silences of known length in made voices and in people reading
 
 ## For maintenance
 
-Run `npm run test:rehearsal` after packaging. The test uses a simulated microphone, never the real microphone. Test recordings remain in the ignored build directory.
+Run `npm run test:rehearsal` after packaging. The test uses a simulated microphone, never the real microphone. Test recordings remain in the ignored build directory. `npm run test:stage` draws a few moments of the stage film twice and checks that they come out the same.
