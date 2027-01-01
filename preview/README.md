@@ -29,7 +29,7 @@ By default the model and voices are models/kokoro-v1.0.onnx and voices/voices-v1
 ## For the coach
 
 1. Create a validated v1 story in its own, uniquely named folder under projects/. The folder name decides where generated files go. Add `options` to the beats where a choice matters, as described in the [story format](../skills/story-architecture/references/format.md#optional-alternative-lines).
-2. Choose three looks and make [the storyboard](../production/kit/storyboard.md). Every look gives a story sheet, and the recommended one becomes the playback. The tools write a picture for every cut and board/board.json beside the story. Each picture appears with the sentence named by `line` in that file and moves in very slowly. If the chosen line has fewer sentences, the pictures share its time, so all of them are still seen.
+2. Choose three looks and make [the storyboard](../production/kit/storyboard.md). Every look gives a story sheet, and the recommended one becomes the playback. The tools write a picture for every cut and board/board.json beside the story. Each picture appears with the sentence named by `line` in that file and moves in very slowly. If the chosen line has fewer sentences, the pictures share its time, so all of them are still seen. [One long picture](../production/kit/long-picture.md) rolls to each place instead, in the quiet before its sentence.
 3. Prefer pictures that stay true under every offered line. Keep words out of the pictures unless every offered line says them.
 4. Make the single file with `--file` and check that one, since it remembers no choices. Look at several moments of every scene and play each offered line. Check names, pace, the turn and the close. Trying lines in the live playback would overwrite what the speaker chose.
 5. Add `--no-open` to print the address without opening a browser. Reloading the page picks up changes to the story and its artwork.
@@ -52,7 +52,7 @@ A change of meaning can need new artwork. The page cannot tell. Check it when yo
 
 Optional top-level story fields `previewSpeed` (0.5–1.5, default 0.78) and `previewGap` (0–2 seconds, default 0.4) control the voice. Deliberate pauses belong to the beats. The defaults suit most talks. A faster voice soon sounds rushed.
 
-Run `npm run test:studio` for the playback and `npm run test:preview` after `npm run preview` for the player.
+Run `npm run test:studio` for the playback, `npm run test:roll` for the long picture and `npm run test:preview` after `npm run preview` for the player.
 
 ## Production boundary
 

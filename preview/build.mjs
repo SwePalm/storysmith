@@ -31,6 +31,8 @@ run("uv", [
 ]);
 const clock = JSON.parse(read(dir + "/timing.json"));
 const art = artwork(source, process.argv[3]);
+// A picture that rolls needs more frames than one that stands still.
+const fps = /^const long = /m.test(art) ? 30 : 12;
 const b = await chromium.launch({ channel: "chrome" });
 try {
   const p = await b.newPage();
@@ -39,18 +41,20 @@ try {
   await p.addScriptTag({ content: art });
   await p.addScriptTag({ content: read("preview/draw.js") });
   await p.evaluate(
-    async ([s, t]) => {
+    async ([s, t, fps]) => {
       if (typeof board !== "undefined")
         await Promise.all(board.map((cut) => cut.img.decode()));
+      if (typeof long !== "undefined")
+        await Promise.all(Object.values(long.files).map((f) => f.decode()));
       window.draw = (i, k) => {
         const a = document.querySelector("canvas");
         const c = a.getContext("2d");
         c.setTransform(1.5, 0, 0, 1.5, 0, 0);
-        drawScene(c, s.beats[i], t[i], k / 12);
+        drawScene(c, s.beats[i], t[i], k / fps);
         return a.toDataURL("image/jpeg", 0.91).split(",")[1];
       };
     },
-    [story, clock],
+    [story, clock, fps],
   );
   const ff = spawn(
     "ffmpeg",
@@ -61,7 +65,7 @@ try {
       "-f",
       "image2pipe",
       "-framerate",
-      "12",
+      String(fps),
       "-i",
       "-",
       "-i",
@@ -85,10 +89,10 @@ try {
   const exit = once(ff, "exit");
   try {
     for (const [i, t] of clock.entries()) {
-      for (let k = 0; k < Math.round(t.seconds * 12); k++) {
+      for (let k = 0; k < Math.round(t.seconds * fps); k++) {
         const data = await p.evaluate(([i, k]) => draw(i, k), [i, k]);
         const buf = Buffer.from(data, "base64");
-        if (k === 12) fs.writeFileSync(dir + "/frame" + i + ".jpg", buf);
+        if (k === fps) fs.writeFileSync(dir + "/frame" + i + ".jpg", buf);
         if (!ff.stdin.write(buf)) await once(ff.stdin, "drain");
       }
       console.log("Rendered", story.beats[i].id);
