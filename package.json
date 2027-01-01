@@ -16,7 +16,9 @@
     "delivery": "node launch/studio.mjs",
     "memory": "node skills/storysmith/memory/recall.mjs",
     "test:demo": "node launch/test.mjs",
-    "test:film": "node production/kit/render.mjs production/little-step/film.js --check && node production/kit/render.mjs production/little-step/film.js --jumps"
+    "test:film": "node production/kit/render.mjs production/little-step/film.js --check && node production/kit/render.mjs production/little-step/film.js --jumps",
+    "stage": "node rehearsal/stage/render.mjs",
+    "test:stage": "node rehearsal/stage/render.mjs launch/calls/story.json --check"
   },
   "repository": {
     "type": "git",

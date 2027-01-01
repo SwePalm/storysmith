@@ -23,10 +23,12 @@ The fictional example works offline with synthetic narration. The film keeps its
 1. **You bring what you have.** A thought, some notes, or an invitation that only says “inspire us”. StorySmith looks up what it needs, finds the story and writes the talk.
 2. **Four people hear it first.** Before the talk gets a voice, four imagined listeners from your room each say where they stopped listening or stopped believing. It changes the one place that lost most of them. [See an example](COACHING.md#the-room-hears-it-first).
 3. **You watch it.** The playback has a picture for every cut, a voice, and your words beside it. You see three looks made for your story and can choose another one. A story that travels can be [one long picture](production/kit/long-picture.md) that rolls past as you talk. Pick a line to hear it said another way, or type your own.
-4. **You make it yours.** Take the talk with you as sound and say every other part yourself. Then record yourself on your phone. Where you hurried a silence that matters, you can hear it again [in your own voice, with the silence put back](rehearsal/README.md#hear-your-silences).
+4. **You make it yours.** New to the stage? [Watch someone else give your talk first](rehearsal/README.md#see-someone-else-give-it), with your pictures and your words. Take the talk with you as sound and say every other part yourself. Then record yourself on your phone. Where you hurried a silence that matters, you can hear it again [in your own voice, with the silence put back](rehearsal/README.md#hear-your-silences).
 5. **You give it.** With [slides made from your pictures](delivery/README.md#slides-from-a-storyboard), with an animated film behind you, or with nothing but the words.
 
 ![One long picture in two rows. A green form travels from a front desk to a workshop, a purchasing office and a dark office at the weekend.](production/kit/long-picture.jpg)
+
+![Three frames from a film. A presenter beside a big screen with a picture from the story, the same presenter closer, and the full room seen over the presenter’s shoulder.](rehearsal/stage/stage.jpg)
 
 ![A line from a talk, the silence after it drawn as a long line, and two buttons: With the silence, and As you said it.](rehearsal/your-take.jpg)
 
@@ -69,6 +71,7 @@ Open this folder in your agent and say “Use StorySmith to coach me.” If skil
 | Check a structured story | Node 18 or later. Run `npm run test:stories` without installing dependencies |
 | Watch the offline example | The [film and rehearsal](demo/Three-calls.html) or the [playback](demo/Three-calls-playback.html) in Chrome |
 | Watch my own story and change its words | A workspace agent and the [preview setup](preview/README.md) |
+| See someone else give my talk first | The same setup and [one command](rehearsal/README.md#see-someone-else-give-it) |
 | Practice on a walk | The same setup and [the listening files](rehearsal/README.md#practice-away-from-the-screen) |
 | Hear the silences in my own recording | ffmpeg, whisper-cli and [one command](rehearsal/README.md#hear-your-silences) |
 | Make an animated film | A workspace agent and [the film kit](production/kit/README.md) |

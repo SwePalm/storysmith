@@ -13,6 +13,18 @@ Start from the current story, their edited words and the audience change. Pick o
 
 In a checkout with preview/README.md, `npm run listen -- projects/NAME/story.json` makes the talk into two sound files for a walk or the drive there. In listen.m4a the whole talk is read aloud. In take-turns.m4a a second voice gives a cue and the speaker says that part, then the same thing the other way round. Offer them once the words are chosen, and use build/studio/NAME/story.json if it exists, since it holds the speaker’s own choices. The voice reads English.
 
+### See someone else give it
+
+With the same setup, `npm run stage -- projects/NAME/story.json` makes a film of a presenter who gives the talk in a large room. It is useful to somebody who hasn’t stood on many stages. They see how long a silence can be, when to change the picture, when to look at it and when to look at the people, and what the room looks like from up there. Make it when the speaker asks for it or says yes to the offer.
+
+1. Use the words they chose. If build/studio/NAME/story.json exists, run `npm run stage -- build/studio/NAME/story.json projects/NAME/board/board.json`. If the story has no storyboard, give its visuals.js instead.
+2. There are two presenters. `--presenter overshirt` gives the other one. Don’t pick by what you think the speaker looks like, since the film isn’t a picture of them.
+3. Add `--sheet` and look at the sheet yourself before you make the film. Every picture should be where its words are.
+4. Run it in the background. It takes around ten minutes for every minute of talk on a recent Mac. If the talk is longer than five minutes, film one part, the opening or the place where the story turns, with `--from BEAT --to BEAT`.
+5. Show them the film and say in one sentence that this is one way to give it, and that theirs can be quite different. If a moment is worth stealing, name that one. Ask nothing.
+
+The presenter is an animated figure with a computer voice. They are good for timing, for where to look and for the order of things. They are no model of warmth, so never ask the speaker to sound or move like them.
+
 ## When given a take
 
 Use only recordings supplied for review. Keep processing local unless the speaker explicitly asks for another service. A saved MP4 or WebM contains microphone audio and the rehearsal visuals. No camera footage is expected.

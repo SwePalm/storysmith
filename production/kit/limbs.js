@@ -1,6 +1,6 @@
 // Arms and legs with real elbows and knees: two straight bones, a tight joint, calves and forearms, cloth that creases at the bend.
 // Import it once before any puppet is made. Poses work as before.
-import { THREE, V, add, clamp, ss, lerp, Tube, ik, Kid } from "./kit.js";
+import { seg, THREE, V, add, clamp, ss, lerp, Tube, ik, Kid } from "./kit.js";
 import { Legs } from "./cast.js";
 // a path a > j > b whose corner starts r before the joint ; gives points at even distances and where the joint is, 0 to 1
 function limb(a, j, b, r, n, tail) {
@@ -64,14 +64,21 @@ const crease = (u, uj, bend, k) =>
   Math.exp(-(((u - uj) / 0.11) ** 2)) *
   Math.cos((u - uj) * 95);
 
-const NA = 72,
-  plainArm = Kid.prototype.arm;
+const plainArm = Kid.prototype.arm;
 Kid.prototype.arm = function (i, h, bend) {
   plainArm.call(this, i, h, bend);
   const A = this.arms[i],
-    k = this.hs;
+    k = this.hs,
+    NA = (A.n ||= seg(72, 14));
   if (!A.sl2) {
-    A.sl2 = new Tube(NA, 32, A.sl.mesh.material, A.sl.mesh.parent, 1, [16, 24]);
+    A.sl2 = new Tube(
+      NA,
+      seg(32, 10),
+      A.sl.mesh.material,
+      A.sl.mesh.parent,
+      1,
+      [16, 24],
+    );
     A.sl2.mesh.frustumCulled = false;
   }
   A.sl2.mesh.material = A.sl.mesh.material;
@@ -80,7 +87,9 @@ Kid.prototype.arm = function (i, h, bend) {
       new THREE.Euler(h.roll || 0, h.yaw, h.pitch, "YZX"),
     ),
     wr = V(-0.1, 0.005, 0).multiplyScalar(k).applyQuaternion(Q).add(h.p),
-    w2 = wr.addScaledVector(V(-1, 0, 0).applyQuaternion(Q), 0.1 * k),
+    back = V(-1, 0, 0).applyQuaternion(Q),
+    end = wr.clone(),
+    w2 = wr.addScaledVector(back, (this.tailored ? 0.025 : 0.1) * k),
     el = ik(h.shoulder, w2, this.al, this.al, bend);
   if (h.minY !== undefined) el.y = Math.max(el.y, h.minY);
   const {
@@ -104,13 +113,41 @@ Kid.prototype.arm = function (i, h, bend) {
       );
     }),
   );
+  // a jacket sleeve: narrow at the wrist, with a finger's width of shirt showing
+  // a shirt sleeve ends in a cuff of its own cloth, and stays closed when the wrist bends
+  if (this.tailored === "shirt") {
+    A.cuff.set(
+      Array.from({ length: 9 }, (_, q) =>
+        end.clone().addScaledVector(back, lerp(0.13, -0.012, q / 8) * k),
+      ),
+      [0.015, 0.076, 0.081, 0.0815, 0.082, 0.082, 0.082, 0.081, 0.07].map(
+        (x) => (x * r) / 0.1,
+      ),
+    );
+    A.wrist ||= add(
+      A.sl.mesh.parent,
+      new THREE.SphereGeometry(1, 28, 20),
+      A.sl.mesh.material,
+    );
+    A.wrist.material = A.sl.mesh.material;
+    A.wrist.position.copy(w2);
+    A.wrist.scale.setScalar(r * 0.76);
+  } else if (this.tailored)
+    A.cuff.set(
+      Array.from({ length: 9 }, (_, q) =>
+        end.clone().addScaledVector(back, lerp(0.09, -0.028, q / 8) * k),
+      ),
+      [0.05, 0.06, 0.063, 0.064, 0.064, 0.0635, 0.063, 0.0625, 0.052].map(
+        (x) => (x * r) / 0.1,
+      ),
+    );
 };
 
-const NL = 80,
-  plainLegs = Legs.prototype.set;
+const plainLegs = Legs.prototype.set;
 Legs.prototype.set = function (feet) {
   plainLegs.call(this, feet);
   const o = this.o,
+    NL = (this.n ||= seg(80, 16)),
     w = o.w || 1,
     bone = (d, l) =>
       Math.max(d * 0.502, Math.min(l, Math.hypot(d / 2, o.knee ?? 9)));
@@ -130,7 +167,7 @@ Legs.prototype.set = function (feet) {
   }
   this.L.forEach((L) => {
     if (!L.t2) {
-      L.t2 = new Tube(NL, 36, L.t.mesh.material, L.t.mesh.parent);
+      L.t2 = new Tube(NL, seg(36, 10), L.t.mesh.material, L.t.mesh.parent);
       L.t2.mesh.frustumCulled = false;
     }
     L.t2.mesh.material = L.t.mesh.material;
@@ -150,8 +187,12 @@ Legs.prototype.set = function (feet) {
         return (
           w *
             (u < uj
-              ? lerp(0.205, 0.16, ss(0, uj, u))
-              : lerp(0.16, 0.118, ss(uj + 0.22, 0.98, u))) +
+              ? lerp(0.205, o.wide ? 0.158 : 0.16, ss(0, uj, u))
+              : lerp(
+                  o.wide ? 0.158 : 0.16,
+                  o.wide || 0.118,
+                  ss(uj + (o.wide ? 0 : 0.22), 0.98, u),
+                )) +
           0.012 * Math.exp(-(((u - uj - 0.17) / 0.1) ** 2)) +
           crease(u, uj, b, 0.0075) +
           0.004 * Math.sin(u * 60) * ss(0.82, 0.95, u)

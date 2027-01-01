@@ -44,6 +44,10 @@ A change of meaning can need new artwork. The page cannot tell. Check it when yo
 
 `npm run listen -- projects/my-talk/story.json` makes the talk into sound files, one to listen to and one where you say every other part yourself. See [the rehearsal guide](../rehearsal/README.md#practice-away-from-the-screen).
 
+## See someone else give it
+
+`npm run stage -- projects/my-talk/story.json` makes a film of a presenter who gives the talk in a large room, with the same pictures, words and silences. See [the rehearsal guide](../rehearsal/README.md#see-someone-else-give-it).
+
 ## The rehearsal player
 
 `npm run preview -- projects/my-talk/story.json` renders the film and a portable player without opening the playback. It finds the pictures in the same way. Open build/NAME/StorySmith.html in Chrome. Practice a single moment or the full story. Use Hold to pause a reveal and Continue to resume it. Cue only and No prompts reduce reading support. The film retains its original voice and timing. Choose any scene thumbnail to start there.
