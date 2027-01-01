@@ -1,4 +1,4 @@
-// The theatre lights, the light from the screen, the haze and the camera's film.
+// The lamps, the light from the screen, the haze and the camera's film.
 // Every frame is the average of many samples: each one moves the lens, the lamps and the piece of screen that shines a little.
 import {
   THREE,
@@ -10,10 +10,11 @@ import {
   V,
   C,
   clamp,
+  rad,
 } from "../../../production/kit/kit.js";
+import { SCREEN, MIRROR } from "room/look.js";
 
 // ---------- the big screen ----------
-export const SCREEN = { w: 7.2, h: 4.05, x: 0, y: 1.3, z: -4.7 }; // y: lower edge, metres above the stage
 const FILM = /* glsl */ `
 const float fa=2.51, fb=.03, fc=2.43, fd=.59, fe=.14;
 vec3 film(vec3 x){ return clamp((x*(fa*x+fb))/(x*(fc*x+fd)+fe),0.,1.); }
@@ -155,6 +156,14 @@ lamps.glow.angle = 1.4;
 lamps.glow.penumbra = 1;
 lamps.glow.shadow.bias = -0.002;
 lamps.glow.shadow.normalBias = 0.03;
+export const aim = (l, at, to, angle, edge, level, color, beam) => {
+  Object.assign(l.userData, { level, beam });
+  l.userData.at.set(...at);
+  l.userData.to.set(...to);
+  l.angle = rad(angle);
+  l.penumbra = edge;
+  l.color.copy(C(color));
+};
 export const sky = new THREE.HemisphereLight("#8fa6c8", "#3a2a1c", 0);
 sky.layers.enable(1);
 scene.add(sky);
@@ -222,7 +231,7 @@ export const washed = (m) => {
   return m;
 };
 
-// ---------- the mirror in the stage floor ----------
+// ---------- the mirror in the stage floor, or in a table ----------
 const mirror = new THREE.WebGLRenderTarget(W >> 1, H >> 1, {
     type: THREE.HalfFloatType,
     samples: 0,
@@ -269,8 +278,12 @@ export const glossy = (m, k = 0.5) => {
   return m;
 };
 function drawMirror() {
-  // the same view from under the floor, cut off at the floor
-  mCam.position.set(cam.position.x, -cam.position.y, cam.position.z);
+  // the same view from under the surface, cut off at the surface
+  mCam.position.set(
+    cam.position.x,
+    2 * MIRROR - cam.position.y,
+    cam.position.z,
+  );
   const f = V(0, 0, -1).applyQuaternion(cam.quaternion),
     u = V(0, 1, 0).applyQuaternion(cam.quaternion);
   mCam.up.set(-u.x, u.y, -u.z);
@@ -282,7 +295,7 @@ function drawMirror() {
     .set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1)
     .multiply(mCam.projectionMatrix)
     .multiply(mCam.matrixWorldInverse);
-  const p = new THREE.Plane(V(0, 1, 0), 0).applyMatrix4(
+  const p = new THREE.Plane(V(0, 1, 0), -MIRROR).applyMatrix4(
       mCam.matrixWorldInverse,
     ),
     c = new THREE.Vector4(p.normal.x, p.normal.y, p.normal.z, p.constant),
@@ -548,9 +561,19 @@ export function render({ shot, room, t, spp, pieces, move, frame }) {
     for (const l of [key, rim, seats, soft, low, rows]) {
       const u = l.userData,
         [a, b] = disk(s + 11, u.size);
+      // a window or a ceiling is a lamp as wide as the wall: every sample shines from another part of it
+      const over = (k) =>
+        (u.spread || []).reduce(
+          (m, d, i) => m + d[k] * (2 * R2(s + 11, i) - 1),
+          0,
+        );
       l.visible = u.level > 0;
       l.intensity = u.level;
-      l.position.set(u.at.x + a, u.at.y + b * 0.6, u.at.z + b * 0.6);
+      l.position.set(
+        u.at.x + a + over(0),
+        u.at.y + b * 0.6 + over(1),
+        u.at.z + b * 0.6 + over(2),
+      );
       l.target.position.copy(u.to);
     }
     // one patch of the screen shines for all of it. Across the samples every patch gets its turn
@@ -580,7 +603,8 @@ export function render({ shot, room, t, spp, pieces, move, frame }) {
     scene.updateMatrixWorld();
     // forty people make this shadow slow to draw, and nobody sees how soft it is
     seats.shadow.autoUpdate = false;
-    seats.shadow.needsUpdate = s % 4 === 0 || piece !== last;
+    seats.shadow.needsUpdate =
+      s % 4 === 0 || piece !== last || !!seats.userData.spread;
     renderer.shadowMap.needsUpdate = true;
     renderer.setRenderTarget(view);
     uSeed.value = s;

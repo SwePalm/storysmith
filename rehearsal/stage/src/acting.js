@@ -1,6 +1,6 @@
 // How the talk is acted, read from the words: gestures, a few steps, and a face.
+import { MARK, WALKS, EYES } from "room/look.js";
 import { cue } from "./cue.js";
-const MARK = [-3.35, -1.75];
 const S = cue.sentences,
   gapBefore = (i) => S[i].start - (S[i - 1]?.end ?? 0),
   gapAfter = (i) => (S[i + 1]?.start ?? cue.duration) - S[i].end,
@@ -46,18 +46,11 @@ const gestures = () => {
 };
 // a few steps where a new part begins and there's time for them
 const walks = () => {
-  const to = [
-    [0.4, 0.2],
-    [0.05, 0.6],
-    [-0.25, 0.1],
-    [0.35, 0.8],
-    [0, 0.1],
-  ];
   let k = 0;
   return S.filter((s, i) => i && s.opens && gapBefore(i) > 0.8).map((s) => [
     s.start - 0.8,
-    MARK[0] + to[k % 5][0],
-    MARK[1] + to[k++ % 5][1],
+    MARK[0] + WALKS[k % 5][0],
+    MARK[1] + WALKS[k++ % 5][1],
   ]);
 };
 // smile, brows up, brows together: -1 to 1
@@ -79,6 +72,6 @@ export const acting = {
   mark: MARK,
   walks: walks(),
   gestures: gestures(),
-  look: [last.start - 0.3, [-2.3, 0.6, 5.2], 60], // the last words go to the middle of the room and stay there
+  look: [last.start - 0.3, EYES.last, 60], // the last words go to the middle of the room and stay there
   face: face(),
 };

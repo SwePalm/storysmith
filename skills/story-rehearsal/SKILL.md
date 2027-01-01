@@ -15,13 +15,14 @@ In a checkout with preview/README.md, `npm run listen -- projects/NAME/story.jso
 
 ### See someone else give it
 
-With the same setup, `npm run stage -- projects/NAME/story.json` makes a film of a presenter who gives the talk in a large room. It is useful to somebody who hasn’t stood on many stages. They see how long a silence can be, when to change the picture, when to look at it and when to look at the people, and what the room looks like from up there. Make it when the speaker asks for it or says yes to the offer.
+With the same setup, `npm run stage -- projects/NAME/story.json` makes a film of a presenter who gives the talk in a large room. It can also be a meeting room with twelve colleagues. It is useful to somebody who doesn’t speak in front of people often. They see how long a silence can be, when to change the picture, when to look at it and when to look at the people, and what the room looks like from up there. Make it when the speaker asks for it or says yes to the offer.
 
 1. Use the words they chose. If build/studio/NAME/story.json exists, run `npm run stage -- build/studio/NAME/story.json projects/NAME/board/board.json`. If the story has no storyboard, give its visuals.js instead.
-2. There are two presenters. `--presenter overshirt` gives the other one. Don’t pick by what you think the speaker looks like, since the film isn’t a picture of them.
-3. Add `--sheet` and look at the sheet yourself before you make the film. Every picture should be where its words are.
-4. Run it in the background. It takes around ten minutes for every minute of talk on a recent Mac. If the talk is longer than five minutes, film one part, the opening or the place where the story turns, with `--from BEAT --to BEAT`.
-5. Show them the film and say in one sentence that this is one way to give it, and that theirs can be quite different. If a moment is worth stealing, name that one. Ask nothing.
+2. Let the occasion choose the room. For a team, a board, a client or any other talk round a table, add `--room meeting`. For a conference or a large audience, leave it out. Don’t ask which one.
+3. There are two presenters. `--presenter overshirt` gives the other one. Don’t pick by what you think the speaker looks like, since the film isn’t a picture of them.
+4. Add `--sheet` and look at the sheet yourself before you make the film. Every picture should be where its words are.
+5. Run it in the background. It takes around ten minutes for every minute of talk on a recent Mac. If the talk is longer than five minutes, film one part, the opening or the place where the story turns, with `--from BEAT --to BEAT`.
+6. Show them the film and say in one sentence that this is one way to give it, and that theirs can be quite different. If a moment is worth stealing, name that one. Ask nothing.
 
 The presenter is an animated figure with a computer voice. They are good for timing, for where to look and for the order of things. They are no model of warmth, so never ask the speaker to sound or move like them.
 

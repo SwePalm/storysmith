@@ -1,4 +1,5 @@
 // Cloth for a speaker: everything they wear is cut round one profile of the body.
+import { HEADSET } from "room/look.js";
 import {
   THREE,
   V,
@@ -125,6 +126,7 @@ export const thinHair = (K, mm = 1.2) => {
 };
 // a thin microphone along the cheek, on their right side
 export const microphone = (K, color = "#2a211c", out = 0.022) => {
+  if (!HEADSET) return;
   const m = std(color, { roughness: 0.5 }),
     p = [
       [1.02, -0.02, 0],
